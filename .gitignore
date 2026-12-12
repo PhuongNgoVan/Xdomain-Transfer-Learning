@@ -1,19 +1,24 @@
 data/raw/
-tests/*
-!tests/test_model_ckpt.py
-!tests/test_vsmec_strict_rule.py
-!tests/test_zs_*.py
-!tests/test_seq_*.py
-tasks/*
-!tasks/AGENT_zscdt_core.md
-!tasks/AGENT_step3_seq.md
-!tasks/AGENT_step3_seq (1).md
-!tasks/README.md
-# *.md
-!README.md
+results/phase2/
+tasks/
+*.docx
+~$*.docx
+
 .venv/
 __pycache__/
 .pytest_cache/
+
+tests/*
+!tests/README.md
+!tests/conftest.py
+!tests/test_model_ckpt.py
+!tests/test_step2_data_ready.py
+!tests/test_vsmec_strict_rule.py
+!tests/test_zs_*.py
+!tests/test_seq_*.py
+!tests/test_phase2_*.py
+
+!README.md
 data/clean_underthesea_backup/
 data/clean/manifest_run1.json
 reports/step2/inputs/

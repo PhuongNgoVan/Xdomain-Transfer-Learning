@@ -19,7 +19,7 @@ from src.phase2.select_lr import select_phase2_p1_lr
 from src.phase2.subsets import generate_phase2_subsets, load_phase2_target_splits
 from src.phase2.trainer import Phase2Trainer, build_default_adamw_optimizer
 from src.plm.model_ckpt import Stage1Classifier
-from test_phase2_task03 import _make_synthetic_clean_dir
+from test_phase2_subsets import _make_synthetic_clean_dir
 
 
 def frozen_hashes():
