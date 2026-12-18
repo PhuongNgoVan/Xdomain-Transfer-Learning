@@ -10,5 +10,6 @@
   - `05_visobert_llrd_lora_and_sa100/`
   - `06_visobert_anchor_100pct/`
   - `07_xlmr_and_qwen_10pct/`
+  - `08_visobert_vsfc_source_10pct/`
 
 Mỗi đợt chạy trong `phase2/` gồm `phase2_runs.csv`, `tables/*.csv`, `runs/<run_id>/` và `work/<run_id>/provenance.json`.

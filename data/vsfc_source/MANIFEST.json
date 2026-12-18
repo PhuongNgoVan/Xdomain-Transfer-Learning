@@ -1,0 +1,61 @@
+{
+  "cross_domain_overlap_count": 0,
+  "cross_domain_overlaps": {
+    "vsfc_train_dev_vs_neuesc_test": 0,
+    "vsfc_train_dev_vs_vsmec_test": 0
+  },
+  "files": {
+    "vsfc_dev_clean.csv": "4bb385fe2a90383a04f5eb801ebafd5f711cc361f76586f6b1dee51e2e058d2f",
+    "vsfc_train_clean.csv": "387cccaa6593e40d248d8d949e3e8ff07844f81f45c2593483fd3dd3e8dbf358"
+  },
+  "internal_overlaps": {
+    "dev_test": 0,
+    "train_dev": 0,
+    "train_test": 0
+  },
+  "label_mapping": {
+    "0": "negative",
+    "1": "neutral",
+    "2": "positive"
+  },
+  "schema_version": "phase2-vsfc-source-v1",
+  "splits": {
+    "dev": {
+      "clean_rows": 1583,
+      "conflict_groups": 0,
+      "conflict_rows_removed": 0,
+      "label_counts": {
+        "0": 705,
+        "1": 73,
+        "2": 805
+      },
+      "raw_rows": 1583,
+      "same_label_extra_rows_removed": 0,
+      "underscore_leakage": "PASS"
+    },
+    "train": {
+      "clean_rows": 11424,
+      "conflict_groups": 1,
+      "conflict_rows_removed": 2,
+      "label_counts": {
+        "0": 5324,
+        "1": 458,
+        "2": 5642
+      },
+      "raw_rows": 11426,
+      "same_label_extra_rows_removed": 0,
+      "underscore_leakage": "PASS"
+    }
+  },
+  "test_clean_reference": {
+    "label_counts": {
+      "0": 1409,
+      "1": 167,
+      "2": 1590
+    },
+    "path": "data/clean/vsfc_test_clean.csv",
+    "rows": 3166,
+    "sha256": "e6873a782eb1368b85a46fcabee091aa081a174f01fdc759951558aba4ed6023"
+  },
+  "underscore_leakage_status": "PASS"
+}

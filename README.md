@@ -2,18 +2,18 @@
 
 Nghiên cứu chuyển giao liên miền hai chiều giữa **UIT-VSMEC** (7 lớp cảm xúc) và **NEU-ESC** (3 lớp cực tính):
 - **Giai đoạn 1**: Baseline nội miền, suy luận Zero-shot ([configs/zs.yaml](configs/zs.yaml)) và chuyển giao tuần tự ở mức 100% dữ liệu ([configs/seq.yaml](configs/seq.yaml)).
-- **Giai đoạn 2**: Chuyển giao theo mức tài nguyên dữ liệu đích (`10%`, `25%`, `50%`, `100%`) giữa `DFT`, đối chứng `C0`, `Seq`, chuyển giao có kiểm soát (`LLRD`, `LoRA`), cùng đối chiếu với `XLM-RoBERTa-base` và `Qwen2.5-7B-Instruct` ([configs/phase2.yaml](configs/phase2.yaml)).
+- **Giai đoạn 2**: Chuyển giao theo mức tài nguyên dữ liệu đích (`10%`, `25%`, `50%`, `100%`) giữa `DFT`, đối chứng `C0`, `Seq`, chuyển giao có kiểm soát (`LLRD`, `LoRA`), đối chiếu với `XLM-RoBERTa-base` và `Qwen2.5-7B-Instruct` ([configs/phase2.yaml](configs/phase2.yaml)), cùng mở rộng miền nguồn `UIT-VSFC` ([configs/phase2_vsfc_ext.yaml](configs/phase2_vsfc_ext.yaml)).
 
 ## Cấu trúc thư mục
 
 - `configs/`: Cấu hình thực nghiệm (YAML).
-- `data/`: Dữ liệu đã làm sạch (`clean/`), tập chia cố định (`splits/`), tập con phân tầng (`subsets_phase2/`) và ma trận cực tính (`wtrans/`).
-- `src/`: Mã nguồn chính (`common`, `data`, `eval`, `plm`, `zs`, `seq`, `stats`, `phase2`).
-- `scripts/`: Script kiểm định dữ liệu và tạo tập con phân tầng.
-- `notebooks/`: Google Colab notebook chạy thực nghiệm theo thứ tự `01` → `06`.
-- `reports/`: Báo cáo kiểm định dữ liệu và kết quả phân tích (`step2/`, `phase2/`).
+- `data/`: Dữ liệu đã làm sạch (`clean/`, `vsfc_source/`), tập chia cố định (`splits/`), tập con phân tầng (`subsets_phase2/`) và ma trận cực tính (`wtrans/`).
+- `src/`: Mã nguồn chính (`common`, `data`, `eval`, `plm`, `zs`, `seq`, `stats`, `phase2`, `vsfc_ext`).
+- `scripts/`: Script kiểm định dữ liệu, chuẩn bị dữ liệu và xuất bảng kết quả.
+- `notebooks/`: Google Colab notebook chạy thực nghiệm theo thứ tự `01` → `07`.
+- `reports/`: Báo cáo kiểm định dữ liệu, phân tích thực nghiệm (`step2/`, `phase2/`) và bảng kết quả từng seed (`phase2/tables/`).
 - `results/`: Thống kê token, kiểm định cực tính (`polarity/`) và thư mục lưu kết quả chạy (`phase2/`).
-- `docs/`: Quy tắc nhãn, định nghĩa độ đo, kế hoạch nghiên cứu (`plans/`) và hướng dẫn kỹ thuật (`guides/`).
+- `docs/`: Giao thức ánh xạ nhãn ([docs/label_mapping_protocol.md](docs/label_mapping_protocol.md)), lấy mẫu ([docs/data_sampling_protocol.md](docs/data_sampling_protocol.md)), hướng dẫn tái lập ([docs/reproducibility_guide.md](docs/reproducibility_guide.md)) và tài liệu kỹ thuật.
 - `tests/`: Bộ kiểm thử đơn vị và tích hợp trên CPU.
 
 ## Cài đặt môi trường
