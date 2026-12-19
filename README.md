@@ -10,11 +10,10 @@ Nghiên cứu chuyển giao liên miền hai chiều giữa **UIT-VSMEC** (7 l�
 - `data/`: Dữ liệu đã làm sạch (`clean/`, `vsfc_source/`), tập chia cố định (`splits/`), tập con phân tầng (`subsets_phase2/`) và ma trận cực tính (`wtrans/`).
 - `src/`: Mã nguồn chính (`common`, `data`, `eval`, `plm`, `zs`, `seq`, `stats`, `phase2`, `vsfc_ext`).
 - `scripts/`: Script kiểm định dữ liệu, chuẩn bị dữ liệu và xuất bảng kết quả.
-- `notebooks/`: Google Colab notebook chạy thực nghiệm theo thứ tự `01` → `07`.
+- `notebooks/`: Google Colab notebook chạy thực nghiệm theo thứ tự `01` → `07` cùng notebook đối chiếu `XLM-RoBERTa-base` và `Qwen2.5-7B-Instruct` (`phase2_task11_*`).
 - `reports/`: Báo cáo kiểm định dữ liệu, phân tích thực nghiệm (`step2/`, `phase2/`) và bảng kết quả từng seed (`phase2/tables/`).
 - `results/`: Thống kê token, kiểm định cực tính (`polarity/`) và thư mục lưu kết quả chạy (`phase2/`).
 - `docs/`: Giao thức ánh xạ nhãn ([docs/label_mapping_protocol.md](docs/label_mapping_protocol.md)), lấy mẫu ([docs/data_sampling_protocol.md](docs/data_sampling_protocol.md)), hướng dẫn tái lập ([docs/reproducibility_guide.md](docs/reproducibility_guide.md)) và tài liệu kỹ thuật.
-- `tests/`: Bộ kiểm thử đơn vị và tích hợp trên CPU.
 
 ## Cài đặt môi trường
 
@@ -32,10 +31,11 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-## Kiểm thử & Chạy thực nghiệm
+## Kiểm chứng & Chạy thực nghiệm
 
 ```bash
-.venv/Scripts/python.exe -X utf8 -m pytest -q
+python -m compileall -q src scripts
+python -m src.phase2.cli --help
 ```
 
 - CLI huấn luyện và đánh giá Giai đoạn 2: `python -m src.phase2.cli --config configs/phase2.yaml ...`

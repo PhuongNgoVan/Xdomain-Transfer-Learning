@@ -10,4 +10,8 @@ Các notebook chạy thực nghiệm Giai đoạn 2 trên Google Colab theo th�
 6. [06_visobert_anchor_100pct_colab.ipynb](06_visobert_anchor_100pct_colab.ipynb): Chạy mốc 100% chiều B (`DFT`, `C0`, `Seq`) và `C0` 100% chiều A.
 7. [07_visobert_vsfc_source_10pct_colab.ipynb](07_visobert_vsfc_source_10pct_colab.ipynb): Mở rộng nguồn `UIT-VSFC` (`5` lượt Pha 1 + `10` lượt Pha 2 `SC/SD` ở mức 10%).
 
+Notebook đối chiếu bổ sung (10%):
+- [phase2_task11_xlmr_colab.ipynb](phase2_task11_xlmr_colab.ipynb): Đối chiếu `XLM-RoBERTa-base` ở mức 10%.
+- [phase2_task11_llm_colab.ipynb](phase2_task11_llm_colab.ipynb): Đối chiếu `Qwen2.5-7B-Instruct` zero-shot/few-shot ở mức 10%.
+
 Khi nối lại phiên cũ trên Google Drive từ một commit trước, đặt `REPO_REF` ở Cell 02 bằng đúng commit SHA 40 ký tự lưu trong `environment/environment.json` của đợt chạy đó.

@@ -17,7 +17,12 @@ Thiết kế và kết quả thực nghiệm:
 - [phase2/07_xlmr_and_qwen_10pct.md](phase2/07_xlmr_and_qwen_10pct.md): Kết quả `XLM-RoBERTa-base` và `Qwen2.5-7B-Instruct` ở mức 10%.
 - [phase2/08_visobert_vsfc_source_10pct.md](phase2/08_visobert_vsfc_source_10pct.md): Kết quả mở rộng miền nguồn `UIT-VSFC` (`SC/SD`) ở mức 10%.
 - [phase2/tables/per_seed_metrics_phase2.csv](phase2/tables/per_seed_metrics_phase2.csv), [phase2/tables/per_seed_cost_phase2.csv](phase2/tables/per_seed_cost_phase2.csv): Bảng tổng hợp kết quả và chi phí từng seed.
+- [phase2/task11/](phase2/task11/): Báo cáo chi tiết và biểu đồ PNG của đối chiếu `XLM-RoBERTa-base` và `Qwen2.5-7B-Instruct`.
 
 ## Giai đoạn 1 (`reports/step2/`)
 
 - [step2/readiness_report.md](step2/readiness_report.md): Kiểm định sẵn sàng dữ liệu cho Zero-shot và Sequential Transfer.
+
+## Kiểm toán nhánh
+
+- [branch_audit_2026-11-14/README.md](branch_audit_2026-11-14/README.md): Biên bản kiểm toán các nhánh v2 cũ.

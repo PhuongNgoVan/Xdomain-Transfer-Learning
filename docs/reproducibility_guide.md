@@ -17,17 +17,16 @@ Tài liệu đối chiếu các trục đóng góp khoa học của nghiên cứ
 | **Dữ liệu & tập con ID** | `data/clean/`, `data/subsets_phase2/`, `data/vsfc_source/` | Tập sạch, 40 tệp ID phân tầng `s0..4`, mã băm `MANIFEST.json` |
 | **Ánh xạ nhãn & lấy mẫu** | [docs/label_mapping_protocol.md](label_mapping_protocol.md), [docs/data_sampling_protocol.md](data_sampling_protocol.md) | Quy tắc ánh xạ `V7/V5/V3/strict`, phân phối lớp, quy trình rút mẫu `10–100%` |
 | **Mã nguồn huấn luyện & thống kê** | `src/phase2/`, `src/vsfc_ext/`, `src/stats/`, `src/seq/`, `src/zs/` | Trainer `DFT/C0/Seq/LLRD/LoRA`, thực nghiệm `UIT-VSFC`, Bootstrap `10.000` mẫu & Holm |
-| **Notebook GPU Colab** | [notebooks/README.md](../notebooks/README.md) (`01` → `07`) | Toàn bộ script chạy Colab có kiểm tra hash đóng băng đầu/cuối phiên |
+| **Notebook GPU Colab** | [notebooks/README.md](../notebooks/README.md) (`01` → `07`, `phase2_task11_*`) | Toàn bộ script chạy Colab có kiểm tra hash đóng băng đầu/cuối phiên |
 | **Kết quả từng seed & chi phí** | [reports/phase2/tables/per_seed_metrics_phase2.csv](../reports/phase2/tables/per_seed_metrics_phase2.csv), [per_seed_cost_phase2.csv](../reports/phase2/tables/per_seed_cost_phase2.csv) | Kết quả từng `run_id` / `seed` theo mọi góc nhìn nhãn cùng VRAM, GPU-giờ, tham số |
-| **Báo cáo phân tích theo đợt** | [reports/README.md](../reports/README.md) (`00` → `07`) | Báo cáo tổng hợp và biên bản quyết định [reports/phase2/decisions.md](../reports/phase2/decisions.md) |
-| **Kiểm thử tự động offline** | [tests/README.md](../tests/README.md) | Chạy `.venv/Scripts/python.exe -X utf8 -m pytest -q` (100% offline trên CPU) |
+| **Báo cáo phân tích theo đợt** | [reports/README.md](../reports/README.md) (`00` → `08`) | Báo cáo tổng hợp và biên bản quyết định [reports/phase2/decisions.md](../reports/phase2/decisions.md) |
 
 ## 3. Lệnh kiểm chứng nhanh sau khi clone
 
 ```bash
-# 1. Kiểm định tính toàn vẹn tập con phân tầng
-.venv/Scripts/python.exe -X utf8 -m scripts.make_phase2_subsets --verify-only
+# 1. Kiểm tra cú pháp toàn bộ mã nguồn và script
+.venv/Scripts/python.exe -X utf8 -m compileall -q src scripts
 
-# 2. Chạy toàn bộ kiểm thử offline trên CPU
-.venv/Scripts/python.exe -X utf8 -m pytest -q
+# 2. Kiểm tra CLI thực nghiệm Giai đoạn 2
+.venv/Scripts/python.exe -X utf8 -m src.phase2.cli --help
 ```

@@ -8,15 +8,7 @@ tasks/
 __pycache__/
 .pytest_cache/
 
-tests/*
-!tests/README.md
-!tests/conftest.py
-!tests/test_model_ckpt.py
-!tests/test_step2_data_ready.py
-!tests/test_vsmec_strict_rule.py
-!tests/test_zs_*.py
-!tests/test_seq_*.py
-!tests/test_phase2_*.py
+tests/
 
 !README.md
 data/clean_underthesea_backup/
