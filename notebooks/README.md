@@ -1,6 +1,6 @@
 # Notebooks
 
-Các Google Colab notebook chạy thực nghiệm trên GPU, được đánh số theo đúng thứ tự thực thi (`01` → `11`).
+Các Google Colab notebook chạy thực nghiệm trên GPU, được đánh số theo đúng thứ tự thực thi (`01` → `11`, gồm `08a` và `08b`).
 
 ## Thực nghiệm chính (`01` → `11`)
 1. [01_gpu_smoke_check_colab.ipynb](01_gpu_smoke_check_colab.ipynb): Kiểm tra môi trường GPU, lưu/nạp checkpoint, `resume` và `SKIP`.
@@ -10,7 +10,9 @@ Các Google Colab notebook chạy thực nghiệm trên GPU, được đánh s�
 5. [05_visobert_transfer_10pct_colab.ipynb](05_visobert_transfer_10pct_colab.ipynb): Chạy `DFT`, `C0`, `Seq` ở mức 10% (`26` lượt).
 6. [06_visobert_transfer_25_50pct_colab.ipynb](06_visobert_transfer_25_50pct_colab.ipynb): Chạy `DFT`, `C0`, `Seq` ở mức 25% và 50% (`52` lượt).
 7. [07_visobert_llrd_lora_and_transfer_100pct_colab.ipynb](07_visobert_llrd_lora_and_transfer_100pct_colab.ipynb): Dò siêu tham số và chạy chính `Seq + LLRD`, `Seq + LoRA` (10% hai chiều) cùng mốc 100% chiều A.
-8. [08_visobert_transfer_100pct_colab.ipynb](08_visobert_transfer_100pct_colab.ipynb): Chạy mốc 100% chiều B (`DFT`, `C0`, `Seq`) và `C0` 100% chiều A.
+8. Mốc `100%` bổ sung (tách thành 2 notebook độc lập):
+   - [08a_visobert_sb_100pct_colab.ipynb](08a_visobert_sb_100pct_colab.ipynb): Chạy đầy đủ mốc `100%` chiều B (`SB: NEU-ESC → UIT-VSMEC`, `13` lượt: `DFT s0..4`, `C0 s0..2`, `Seq s0..4`).
+   - [08b_visobert_sa_c0_100pct_colab.ipynb](08b_visobert_sa_c0_100pct_colab.ipynb): Chạy bổ sung `C0 100%` chiều A (`SA: UIT-VSMEC → NEU-ESC`, `6` lượt: `DFT s0..2` lưu checkpoint Stage-1 + `C0 s0..2`).
 9. [09_xlmr_transfer_10pct_colab.ipynb](09_xlmr_transfer_10pct_colab.ipynb): Đối chiếu mô hình đa ngôn ngữ `XLM-RoBERTa-base` ở mức 10%.
 10. [10_qwen_zeroshot_fewshot_10pct_colab.ipynb](10_qwen_zeroshot_fewshot_10pct_colab.ipynb): Đối chiếu `Qwen2.5-7B-Instruct` zero-shot và few-shot ở mức 10%.
 11. [11_visobert_vsfc_source_10pct_colab.ipynb](11_visobert_vsfc_source_10pct_colab.ipynb): Mở rộng miền nguồn `UIT-VSFC` (`5` lượt nguồn + `10` lượt đích `SC/SD` ở mức 10%).
