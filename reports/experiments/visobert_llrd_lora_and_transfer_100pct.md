@@ -1,9 +1,9 @@
-# Task10 — Báo cáo Thực nghiệm `Seq+LLRD`, `Seq+LoRA` và Mốc `100% SA` (`phase2-v1`)
+# Báo cáo Thực nghiệm `Seq+LLRD`, `Seq+LoRA` và Mốc `100% SA` (`07_visobert_llrd_lora_and_transfer_100pct`, `phase2-v1`)
 
 - **Commit:** `2456127a533cf89bc05af5f27372c276971e62bf` | **Profile:** `colab-task06-v1` (session `20261201T081709Z`)
 - **GPU / Precision:** `NVIDIA A100-SXM4-40GB` / `bf16` strict | **Python / Torch / CUDA:** `3.13.18` / `2.14.1+cu130` / `13.0`
-- **Chi phí Task 10:** Sweep (`17` lượt) = `1196.57s` (`0.3324h`); Main (`40` lượt) = `9061.80s` (`2.5172h`)
-- **Ghép đối chứng Task 08 (`10%`) / Task 09 (`25–50%`):** `has_task08=True` (`NVIDIA A100-SXM4-80GB`), `has_task09=True`
+- **Chi phí chạy (`07_visobert_llrd_lora_and_transfer_100pct`):** Sweep (`17` lượt) = `1196.57s` (`0.3324h`); Main (`40` lượt) = `9061.80s` (`2.5172h`)
+- **Ghép đối chứng `05_visobert_transfer_10pct` (`10%`, GPU `NVIDIA A100-SXM4-80GB`) & `06_visobert_transfer_25_50pct` (`25–50%`):** đã ghép đầy đủ
 - **Siêu tham số khóa (`selection_p2_hparams.json`):** SA/LLRD=`seq-llrd-d0.9`, SB/LLRD=`seq-llrd-d0.9`, SA/LoRA=`seq-lora-r8 (lr=0.0005, ep=15)`, SB/LoRA=`seq-lora-r16 (lr=0.0005, ep=10)`
 
 ## 1. Bảng so sánh ghép cặp (`Macro-F1` & `SD ratio`, thăm dò 5 seed trừ `P2_SA_10`/`P2_SB_10` `Holm m=2`)

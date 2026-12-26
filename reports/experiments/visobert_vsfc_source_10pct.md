@@ -1,4 +1,4 @@
-# Thực nghiệm Mở rộng Miền nguồn UIT-VSFC (10% Dữ liệu đích, `phase2-vsfc-ext-v1`)
+# Thực nghiệm Mở rộng Miền nguồn UIT-VSFC mức 10% (`11_visobert_vsfc_source_10pct`, `phase2-vsfc-ext-v1`)
 
 - **Pha 1 (`ViSoBERT` trên `UIT-VSFC` 100% test, n=5 seeds):** Macro-F1 = `0.8168` (SD `0.0064`), Accuracy = `0.9272`.
 - **Chế độ kiểm định:** Toàn bộ chênh lệch là **thăm dò** (`primary=False`, `exploratory=True`, `p_holm=NaN`, Bootstrap ghép cặp `10.000` mẫu).

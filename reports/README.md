@@ -8,14 +8,12 @@
 - [audits/legacy_branch_audit/README.md](audits/legacy_branch_audit/README.md): Biên bản kiểm toán các nhánh thử nghiệm cũ.
 
 ## Báo cáo thực nghiệm (`reports/experiments/`)
-- [experiments/protocol_decisions.md](experiments/protocol_decisions.md): Giao thức thực nghiệm và kiểm định thống kê đã chốt.
-- [experiments/training_pipeline_architecture.md](experiments/training_pipeline_architecture.md): Thiết kế kiến trúc pipeline huấn luyện `src/transfer/`.
-- [experiments/visobert_lr_sweep_10pct.md](experiments/visobert_lr_sweep_10pct.md): Kết quả dò `learning rate` trên validation mức 10%.
-- [experiments/visobert_transfer_10pct.md](experiments/visobert_transfer_10pct.md): Kết quả `DFT`, `C0`, `Seq` ở mức 10%.
-- [experiments/visobert_transfer_25_50pct.md](experiments/visobert_transfer_25_50pct.md): Kết quả `DFT`, `C0`, `Seq` ở mức 25% và 50%.
-- [experiments/visobert_llrd_lora_and_transfer_100pct.md](experiments/visobert_llrd_lora_and_transfer_100pct.md): Kết quả `LLRD`, `LoRA` (10%) và mốc 100% chiều A.
-- [experiments/xlmr_and_qwen_10pct_summary.md](experiments/xlmr_and_qwen_10pct_summary.md): Tổng hợp đối chiếu `XLM-RoBERTa-base` và `Qwen2.5-7B-Instruct` ở mức 10%.
-- [experiments/visobert_vsfc_source_10pct.md](experiments/visobert_vsfc_source_10pct.md): Kết quả mở rộng miền nguồn `UIT-VSFC` (`SC/SD`) ở mức 10%.
+- [experiments/visobert_lr_sweep_10pct.md](experiments/visobert_lr_sweep_10pct.md): Kết quả dò `learning rate` trên validation mức 10% (`04_visobert_lr_sweep_10pct`).
+- [experiments/visobert_transfer_10pct.md](experiments/visobert_transfer_10pct.md): Kết quả `DFT`, `C0`, `Seq` ở mức 10% (`05_visobert_transfer_10pct`).
+- [experiments/visobert_transfer_25_50pct.md](experiments/visobert_transfer_25_50pct.md): Kết quả `DFT`, `C0`, `Seq` ở mức 25% và 50% (`06_visobert_transfer_25_50pct`).
+- [experiments/visobert_llrd_lora_and_transfer_100pct.md](experiments/visobert_llrd_lora_and_transfer_100pct.md): Kết quả `LLRD`, `LoRA` (10%) và mốc 100% chiều A (`07_visobert_llrd_lora_and_transfer_100pct`).
+- [experiments/xlmr_and_qwen_10pct_summary.md](experiments/xlmr_and_qwen_10pct_summary.md): Tổng hợp đối chiếu `XLM-RoBERTa-base` và `Qwen2.5-7B-Instruct` ở mức 10% (`09_xlmr_transfer_10pct`, `10_qwen_zeroshot_fewshot_10pct`).
+- [experiments/visobert_vsfc_source_10pct.md](experiments/visobert_vsfc_source_10pct.md): Kết quả mở rộng miền nguồn `UIT-VSFC` (`SC/SD`) ở mức 10% (`11_visobert_vsfc_source_10pct`).
 
 ## Báo cáo chi tiết & biểu đồ XLM-R / Qwen (`reports/multilingual_and_llm/`)
 - [multilingual_and_llm/xlmr_transfer_10pct_report.md](multilingual_and_llm/xlmr_transfer_10pct_report.md): Báo cáo chi tiết `XLM-RoBERTa-base` ở mức 10%.

@@ -19,7 +19,7 @@ Tài liệu đối chiếu các trục đóng góp khoa học của nghiên cứ
 | **Mã nguồn huấn luyện & thống kê** | `src/transfer/`, `src/vsfc_ext/`, `src/stats/`, `src/seq/`, `src/zs/` | Trainer `DFT/C0/Seq/LLRD/LoRA`, thực nghiệm `UIT-VSFC`, Bootstrap `10.000` mẫu & Holm |
 | **Notebook GPU Colab** | [notebooks/README.md](../notebooks/README.md) | Toàn bộ notebook chạy Colab có kiểm tra hash đóng băng đầu/cuối phiên |
 | **Kết quả từng seed & chi phí** | [reports/tables/per_seed_metrics.csv](../reports/tables/per_seed_metrics.csv), [reports/tables/per_seed_cost.csv](../reports/tables/per_seed_cost.csv) | Kết quả từng `run_id` / `seed` theo mọi góc nhìn nhãn cùng VRAM, GPU-giờ, tham số |
-| **Báo cáo kiểm định & phân tích** | [reports/README.md](../reports/README.md) | Báo cáo kiểm định (`audits/`), báo cáo thực nghiệm (`experiments/`, `multilingual_and_llm/`) và [protocol_decisions.md](../reports/experiments/protocol_decisions.md) |
+| **Báo cáo kiểm định & phân tích** | [reports/README.md](../reports/README.md) | Báo cáo kiểm định (`audits/`) và báo cáo thực nghiệm (`experiments/`, `multilingual_and_llm/`) |
 
 ## 3. Lệnh kiểm chứng nhanh sau khi clone
 

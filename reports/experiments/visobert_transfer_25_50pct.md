@@ -1,14 +1,14 @@
-# Task09 — Báo cáo Mở rộng sang 25% và 50% (`52` lượt `main`, `phase2-v1`)
+# Báo cáo Thực nghiệm Chuyển giao ViSoBERT mức 25% và 50% (`06_visobert_transfer_25_50pct`, `52` lượt `main`, `phase2-v1`)
 
 - **Commit:** `edf4067751d72f84ad5e70485614f2d1e71b6d9c`
 - **Profile môi trường:** `colab-task06-v1` (session `20261127T172927Z`)
 - **GPU / Precision:** `NVIDIA A100-SXM4-80GB` / `bf16` strict
 - **Python / Torch / CUDA:** `3.13.18` / `2.14.1+cu130` / `13.0`
-- **Tổng `train_seconds` (52 lượt Task 09):** `5463.28s` (`1.5176` GPU-giờ)
-- **Peak VRAM cực đại (Task 09):** SA = `3371.5 MiB`, SB = `2476.0 MiB`
-- **Ghép mốc `10%` từ Task 08:** `has_task08_10pct=True` (Task 08 GPU: `NVIDIA A100-SXM4-80GB`)
+- **Tổng `train_seconds` (52 lượt mức 25%–50%):** `5463.28s` (`1.5176` GPU-giờ)
+- **Peak VRAM cực đại (mức 25%–50%):** SA = `3371.5 MiB`, SB = `2476.0 MiB`
+- **Ghép mốc `10%` từ `05_visobert_transfer_10pct`:** đã ghép đầy đủ (GPU đợt 10%: `NVIDIA A100-SXM4-80GB`)
 - **Quy ước thống kê (`phase2-v1`):** Gia đình xác nhận chính chỉ gồm 2 so sánh tại `10%` (`Holm m=2`, `α=0.05`); toàn bộ so sánh ở `25%` và `50%` là **thăm dò (`exploratory=True`, `p_holm=NaN`)**.
-- **Ghi chú mốc `100%` & biên lưới `SB`:** Kết quả `100%` GĐ1 chỉ làm tham chiếu lịch sử do khác giao thức; `10` lượt `100% SA` chuẩn `phase2-v1` tách sang trước/cùng Task 10. Cờ `grid_edge=True` ở `SB` (`Task 07`) giữ nguyên.
+- **Ghi chú mốc `100%` & biên lưới `SB`:** Kết quả `100%` GĐ1 chỉ làm tham chiếu lịch sử do khác giao thức; `10` lượt `100% SA` chuẩn `phase2-v1` thực hiện trong `07_visobert_llrd_lora_and_transfer_100pct`. Cờ `grid_edge=True` ở `SB` (từ `04_visobert_lr_sweep_10pct`) giữ nguyên.
 
 ## 1. Quỹ đạo chuyển giao theo mức dữ liệu & số câu (`10% → 25% → 50%`)
 
@@ -80,8 +80,8 @@
 | `SB` | `50% (2771)` | `seq` | `5` | `V5-VSMEC/none` | `0.6575 ± 0.0162` | `0.6894 ± 0.0156` | `0.6546 ± 0.0163` |
 | `SB` | `50% (2771)` | `seq` | `5` | `V3-VSMEC-strict/sum` | `0.8516 ± 0.0100` | `0.8617 ± 0.0098` | `0.8205 ± 0.0127` |
 
-## 3. Kiểm định & Dự toán bước tiếp theo (Mốc `100% SA` + Task 10 `LLRD/LoRA`)
+## 3. Kiểm định & Dự toán đợt chạy tiếp theo (`07_visobert_llrd_lora_and_transfer_100pct`)
 
-- **Kiểm định độc lập (Bước 9):** `52` lượt `main` (`25% + 50%`), `260` dòng CSV, khớp `C0` theo `(direction, fraction, seed)`, `SKIP`, tài nguyên đóng băng: **PASS**.
-- **Quy tắc `V3-VSMEC-strict` per-class (`AGENTS.md`):** `task09_per_class_f1_by_fraction.csv` chỉ xuất `negative` và `positive`.
+- **Kiểm định độc lập:** `52` lượt `main` (`25% + 50%`), `260` dòng CSV, khớp `C0` theo `(direction, fraction, seed)`, `SKIP`, tài nguyên đóng băng: **PASS**.
+- **Quy tắc `V3-VSMEC-strict` per-class (`AGENTS.md`):** bảng F1 từng lớp theo mức dữ liệu chỉ xuất `negative` và `positive`.
 - **Dự toán thô cho 10 lượt `100% SA` (`phase2-v1`, 5 DFT + 5 Seq) trên `NVIDIA A100-SXM4-80GB`:** ~`1.03` GPU-giờ (ước lượng gấp đôi từ tốc độ trung bình `50% SA`).

@@ -1,7 +1,7 @@
-# Task 11 — Báo cáo Tham chiếu XLM-R-base & Open-Weight LLM (Mức 10%, `phase2-v1`)
+# Báo cáo Tham chiếu XLM-R-base & Qwen2.5-7B-Instruct mức 10% (`09_xlmr_transfer_10pct` & `10_qwen_zeroshot_fewshot_10pct`, `phase2-v1`)
 
 - **Giao thức:** `phase2-v1`
-- **Quy tắc thống kê:** Mọi đối chiếu của `XLMR` và `LLM` trong báo cáo này đều là **thăm dò (`exploratory = True`)**; gia đình kiểm định xác nhận `Holm m = 2` thuộc riêng hai so sánh chính của `ViSoBERT` ở Task 08.
+- **Quy tắc thống kê:** Mọi đối chiếu của `XLMR` và `LLM` trong báo cáo này đều là **thăm dò (`exploratory = True`)**; gia đình kiểm định xác nhận `Holm m = 2` thuộc riêng hai so sánh chính của `ViSoBERT` ở `05_visobert_transfer_10pct`.
 - **Cảnh báo rò rỉ dữ liệu tiền huấn luyện (LLM):** Public Vietnamese datasets (UIT-VSMEC, NEU-ESC) may overlap with pretraining corpora of open-weight LLMs; results are an upper-bound reference rather than strictly unseen zero-shot generalization.
 
 ## 1. Tóm tắt hiệu năng trên tập `test` (góc nhìn chính theo miền)
@@ -82,5 +82,5 @@
 
 ## 3. Ghi chú kiểm định & Quy tắc xuất liệu
 
-- `task11_per_class_f1.csv`: góc nhìn `V3-VSMEC-strict` chỉ xuất 2 lớp `negative` và `positive` theo đúng `AGENTS.md`.
-- `task11_exploratory_contrasts.csv`: dùng `paired_gain` (`boot=10000, boot_seed=0`), toàn bộ dòng gắn `primary=False, exploratory=True`.
+- Bảng F1 từng lớp: góc nhìn `V3-VSMEC-strict` chỉ xuất 2 lớp `negative` và `positive` theo đúng `AGENTS.md`.
+- Bảng so sánh thăm dò: dùng `paired_gain` (`boot=10000, boot_seed=0`), toàn bộ dòng gắn `primary=False, exploratory=True`.

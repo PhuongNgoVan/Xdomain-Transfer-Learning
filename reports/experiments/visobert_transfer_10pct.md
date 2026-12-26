@@ -1,4 +1,4 @@
-# Task08 — Báo cáo Thực nghiệm Chính mức 10% (`26` lượt `main`, `phase2-v1`)
+# Báo cáo Thực nghiệm Chuyển giao ViSoBERT mức 10% (`05_visobert_transfer_10pct`, `26` lượt `main`, `phase2-v1`)
 
 - **Commit:** `edf4067751d72f84ad5e70485614f2d1e71b6d9c`
 - **Profile môi trường:** `colab-task06-v1` (session `20261127T154606Z`)
@@ -7,7 +7,7 @@
 - **Tổng `train_seconds` (26 lượt trainer):** `1583.88s` (`0.4400` GPU-giờ)
 - **Peak VRAM cực đại:** SA = `3368.0 MiB`, SB = `2254.9 MiB`
 - **Provenance lịch sử checkpoint nguồn Stage 1 (`vsmec` & `neu3`, `s0..4`):** `unverified` (theo `AGENTS.md`).
-- **Ghi chú biên lưới (`grid_edge=True`) từ Task 07:** `SB/dft` (`2e-5`, cận dưới) và `SB/seq` (`3e-5`, cận trên) giữ nguyên theo `phase2-v1` và `selection_p1_lr.json`; không sửa LR sau khi chấm `test`.
+- **Ghi chú biên lưới (`grid_edge=True`) từ bước dò LR 10% (`04_visobert_lr_sweep_10pct`):** `SB/dft` (`2e-5`, cận dưới) và `SB/seq` (`3e-5`, cận trên) giữ nguyên theo `phase2-v1` và `selection_p1_lr.json`; không sửa LR sau khi chấm `test`.
 
 ## 1. Gia đình kiểm định xác nhận chính (`Holm m = 2`, `α = 0.05`) & Phân rã `C0`
 
@@ -40,8 +40,8 @@
 | `SB` | `seq` | `5` | `V3-VSMEC/sum` | `0.6865 ± 0.0091` | `0.7185 ± 0.0054` | `0.7263 ± 0.0049` |
 | `SB` | `seq` | `5` | `V3-VSMEC-strict/sum` | `0.8285 ± 0.0176` | `0.8418 ± 0.0160` | `0.8046 ± 0.0288` |
 
-## 3. Kiểm định & Dự toán bước tiếp theo (Task 09)
+## 3. Kiểm định & Dự toán đợt chạy 25%–50% (`06_visobert_transfer_25_50pct`)
 
-- **Kiểm định độc lập (Bước 9):** 26 `completion.json`, 26 `provenance.json`, 130 dòng `phase2_runs.csv` (`39` `dev` + `91` `test`), khớp 100% thứ tự `test` ID, `C0 low-resource` sạch, `SKIP`, tài nguyên đóng băng: **PASS**.
-- **Quy tắc `V3-VSMEC-strict` per-class (`AGENTS.md`):** `task08_per_class_f1.csv` chỉ xuất 2 lớp `negative` và `positive` (không xuất dòng `neutral`).
-- **Dự toán thô thời gian trainer cho Task 09 (52 lượt ở 25% và 50% trên cùng GPU `NVIDIA A100-SXM4-80GB`):** ~`3.30` GPU-giờ (chỉ mang tính định hướng sơ bộ vì tỷ lệ early-stopping có thể thay đổi ở 25%–50%).
+- **Kiểm định độc lập:** 26 `completion.json`, 26 `provenance.json`, 130 dòng `phase2_runs.csv` (`39` `dev` + `91` `test`), khớp 100% thứ tự `test` ID, `C0 low-resource` sạch, `SKIP`, tài nguyên đóng băng: **PASS**.
+- **Quy tắc `V3-VSMEC-strict` per-class (`AGENTS.md`):** bảng F1 từng lớp mức 10% chỉ xuất 2 lớp `negative` và `positive` (không xuất dòng `neutral`).
+- **Dự toán thô thời gian trainer cho đợt chạy 25%–50% (`06_visobert_transfer_25_50pct`, 52 lượt ở 25% và 50% trên cùng GPU `NVIDIA A100-SXM4-80GB`):** ~`3.30` GPU-giờ (chỉ mang tính định hướng sơ bộ vì tỷ lệ early-stopping có thể thay đổi ở 25%–50%).

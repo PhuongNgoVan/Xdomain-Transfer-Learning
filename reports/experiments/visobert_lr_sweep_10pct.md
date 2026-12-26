@@ -1,4 +1,4 @@
-# Task07 — Báo cáo dò Learning Rate (12 lượt dev-only, `phase2-v1`)
+# Báo cáo dò Learning Rate ViSoBERT mức 10% (`04_visobert_lr_sweep_10pct`, 12 lượt dev-only, `phase2-v1`)
 
 - **Commit:** `edf4067751d72f84ad5e70485614f2d1e71b6d9c`
 - **Profile môi trường:** `colab-task06-v1` (session `20261127T113132Z`)
@@ -40,5 +40,5 @@
 ## 3. Kiểm định & Ghi chú bàn giao
 
 - **Kiểm định độc lập:** 12 `completion.json`, 12 `provenance.json`, 18 dòng `dev` trong `phase2_runs.csv`, không có `predictions_test.csv`, xác suất hợp lệ, `SKIP`, tài nguyên đóng băng: **PASS**.
-- **Ước lượng sơ bộ thời gian trainer cho Task 08 (26 lượt ở 10% trên cùng loại GPU `NVIDIA L4`):** ~`0.640` GPU-giờ (chưa tính thời gian chấm `test` và lưu checkpoint `main`).
+- **Ước lượng sơ bộ thời gian trainer cho đợt chạy chính 10% (`05_visobert_transfer_10pct`, 26 lượt trên cùng loại GPU `NVIDIA L4`):** ~`0.640` GPU-giờ (chưa tính thời gian chấm `test` và lưu checkpoint `main`).
 - `train_seconds` không tính thời gian cài đặt môi trường hoặc tải mô hình; nếu có lượt resume thực tế thì `peak_vram_mb` phản ánh lần gọi `fit` cuối.
