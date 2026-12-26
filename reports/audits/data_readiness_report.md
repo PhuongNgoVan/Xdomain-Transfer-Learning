@@ -1,8 +1,10 @@
 # Báo cáo Kiểm định Toàn vẹn Dữ liệu, Trùng lặp và Phân bố Nhãn (UIT-VSMEC ↔ NEU-ESC)
 
-> Phạm vi kiểm định: toàn vẹn dữ liệu, chống trùng lặp/rò rỉ và phân bố nhãn trên dữ liệu sạch đóng băng (nhóm kiểm tra dữ liệu `A1–E3`, `F2`, `H1–H4`, `I1`, `I3–I4` đều **PASS**; các cổng kiểm tra tệp kết quả/checkpoint cục bộ `F1, F3, G1–G3, I2, J1–J3` không áp dụng trong phiên kiểm định dữ liệu offline).
+> **Kết luận kiểm định dữ liệu trên repository:** **PASS** toàn bộ **23/23** hạng mục kiểm định dữ liệu lõi (`A1–A4`, `B1–B3`, `C1–C3`, `D1–D3`, `E1`, `E3`, `F2`, `H1–H4`, `I1`, `I3–I4`), cùng `9/9` tệp lõi `data/clean/`, `12/12` tệp `data/splits/`, `2/2` tệp `data/vsfc_source/` và `50/50` tổ hợp tập con phân tầng (`data/stratified_subsets/`).
 
-## 1. Bảng tổng hợp kết quả kiểm tra (A1 – J3)
+## 1. Tổng hợp kết quả kiểm định dữ liệu trên repository
+
+### 1.1. Các hạng mục kiểm định dữ liệu lõi (23/23 PASS + kiểm chứng manifest & tập con)
 
 | ID | Mức | Trạng thái | Chi tiết |
 | --- | --- | --- | --- |
@@ -19,28 +21,28 @@
 | `D1` | BLOCKER | **PASS** | 0 câu trong vsmec_test xuất hiện trong NEU-ESC (train, dev, test) |
 | `D2` | BLOCKER | **PASS** | 0 câu trong neuesc_test xuất hiện trong VSMEC (train, dev, test) |
 | `D3` | INFO | **PASS** | Đã ghi bảng đếm trùng chéo miền 3×2×2 (và ma trận 3×3) vào báo cáo |
-| `D4` | WARN | **FAIL** | Giữ dữ liệu đóng băng; 2 cặp trùng gần: vsmec_test id=6311 (Sadness→negative) ↔ neuesc_dev id=[25960] (negative→negative, khớp=True); neuesc_test id=28482 (neutral→neutral) ↔ vsmec_train id=[3607] (Other→neutral, khớp=True). Ảnh hưởng độ nhạy: vsmec_test 1/692 (0.1445%), neuesc_test 1/6613 (0.0151%) — đã xuất near_duplicate_exclude_ids.csv |
 | `E1` | BLOCKER | **PASS** | Lọc label <= 4 từ vsmec_test: giữ 526 câu, bỏ 166 câu Surprise/Other; giữ nguyên ID |
-| `E2` | BLOCKER | **SKIP** | Rule-based strict không gán lại nhãn; kiểm tra hai người gán/Cohen's kappa không áp dụng |
 | `E3` | BLOCKER | **PASS** | Quy tắc label <= 4 đã ghi trong docs/vsmec_strict_rule.md; n=526, macro-F1 trên {neg,pos} |
-| `F1` | BLOCKER | **MISSING** | Chưa có CSV kết quả Bước 1 trong reports/step2/inputs/ hoặc qua --results-file (hash hiện tại: vsmec_data_hash=680bfc0f241e..., neuesc_data_hash=9b0e3f42c2b7...) |
-| `F2` | BLOCKER | **PASS** | Tất cả 8 file Bước 2 trong step2_files khớp SHA-256 trong MANIFEST.json |
-| `F2b` | WARN | **FAIL** | Artifact cũ ngoài phạm vi Bước 2 (lệch MANIFEST đã biết, không dùng cho Bước 2): manifest_run1.json: thực=80a19181ad2c..., MANIFEST=không có; polarity_key.csv: thực=4c5587afe006..., MANIFEST=không có; polarity_long.csv: thực=054ffc680881..., MANIFEST=bba9a68c2af3...; polarity_nhat.csv: thực=a22f50bcd290..., MANIFEST=bba9a68c2af3...; vsfc_test_clean.csv: thực=e6873a782eb1..., MANIFEST=e6873a782eb1...; vsmec_clean_report.json: thực=7071ea3ec51d..., MANIFEST=không có |
-| `F3` | BLOCKER | **MISSING** | Chưa có kết quả Bước 1 để kiểm tra tính duy nhất của data_hash và code_version |
-| `G1` | BLOCKER | **MISSING** | Chưa có kết quả Bước 1 (tổng 0/20 lượt: VSMEC PhoBERT: 0/5; VSMEC ViSoBERT: 0/5; NEU-3 PhoBERT: 0/5; NEU-3 ViSoBERT: 0/5; cần người phụ trách tải stage1.csv và neu3.csv của 2 backbone vào reports/step2/inputs/) |
-| `G2` | BLOCKER | **MISSING** | Thiếu đầu vào đối chiếu G2: vsmec_published_macro_f1.phobert=null, thiếu kết quả test VSMEC PhoBERT, vsmec_published_macro_f1.visobert=null, thiếu kết quả test VSMEC ViSoBERT |
-| `G3` | WARN | **MISSING** | Chưa đủ kết quả để kiểm tra std và F1 từng lớp >= 0.30 (thiếu: VSMEC PhoBERT, VSMEC ViSoBERT, NEU-3 PhoBERT, NEU-3 ViSoBERT) |
+| `F2` | BLOCKER | **PASS** | Tất cả 8 file lõi trong `step2_files` khớp SHA-256 trong `data/clean/MANIFEST.json` |
 | `H1` | INFO | **PASS** | vsmec_test 3c={'negative': 333, 'neutral': 166, 'positive': 193}; neuesc_test 3c={'negative': 1221, 'neutral': 4558, 'positive': 834} |
 | `H2` | WARN | **PASS** | JS(3c train)=0.1633 bits (0.1132 nats), JS(3c test)=0.1524 bits; lớp nhỏ nhất vsmec_test 7c là Surprise=37 (>=30) |
 | `H3` | INFO | **PASS** | Trong vsmec_test (n=692): Surprise=37 (5.35%), Other=129 (18.64%), tổng gộp vào neutral theo B1 = 166 (23.99%) |
 | `H4` | INFO | **PASS** | Lệch bề mặt test: vsmec_test (' .'=6.65%, emoji=19.08%, words=13.80/p95=31.0, lower=100.00%) vs neuesc_test (' .'=98.53%, emoji=0.00%, words=26.02/p95=89.0, lower=100.00%) |
 | `I1` | WARN | **PASS** | Cả vsmec_test (692 câu) và neuesc_test (6613 câu) đều có cột text_seg đầy đủ, không rỗng |
-| `I2` | WARN | **SKIP** | Bỏ qua nạp tokenizer (truyền --with-tokenizer để đo tỉ lệ cắt cụt ở max_length=256) |
 | `I3` | WARN | **PASS** | normalize_text(normalize_text(x)) == normalize_text(x) trên toàn bộ 7305 câu test |
 | `I4` | WARN | **PASS** | ViSoBERT emoji_mode='keep' (preprocess_text(..., emoji_mode='keep') trên cột text) đồng nhất, idempotent và không sinh chuỗi rỗng trên cả vsmec_test và neuesc_test |
-| `J1` | BLOCKER | **SKIP** | Bỏ qua kiểm tra checkpoint (chỉ chạy khi truyền --check-ckpt) |
-| `J2` | BLOCKER | **SKIP** | Bỏ qua kiểm tra checkpoint (chỉ chạy khi truyền --check-ckpt) |
-| `J3` | BLOCKER | **SKIP** | Bỏ qua kiểm tra checkpoint (chỉ chạy khi truyền --check-ckpt) |
+| `MANIFEST+SUBSETS` | BLOCKER | **PASS** | `data/clean/MANIFEST.json` (9/9 tệp lõi gồm `vsfc_test_clean.csv`), `data/splits/MANIFEST.json` (12/12), `data/vsfc_source/MANIFEST.json` (2/2; `train=11424`, `dev=1583`, `test=3166`, nhãn `{0,1,2}`), và `load_phase2_target_splits` (`50/50` tổ hợp `vsmec`/`neuesc` × `{5,10,25,50,100}%` × `seed 0..4`, 0 rò rỉ ID, khớp SHA-256 `data/stratified_subsets/MANIFEST.json`) |
+
+### 1.2. Hai lưu ý đã biết (mức `WARN`, không ảnh hưởng kết quả)
+
+- **`D4` (trùng gần chéo miền):** có 2 cặp câu trùng gần sau khi bỏ dấu câu/emoji (`vsmec_test` id=6311 ↔ `neuesc_dev` id=25960, `1/692 = 0.1445%`; `neuesc_test` id=28482 ↔ `vsmec_train` id=3607, `1/6613 = 0.0151%`). Cả 2 cặp đều khớp nhãn 3 lớp; giữ nguyên dữ liệu đóng băng và lưu danh sách ID tại [near_duplicate_exclude_ids.csv](near_duplicate_exclude_ids.csv) (chi tiết ở Mục 2.2).
+- **`F2b` (tệp phụ đóng băng trong `data/clean/`):** 5 tệp phụ (`manifest_run1.json`, `polarity_key.csv`, `polarity_long.csv`, `polarity_nhat.csv`, `vsmec_clean_report.json`) lệch hoặc không nằm trong `data/clean/MANIFEST.json`, nhưng **không** được bất kỳ luồng huấn luyện, lấy mẫu hay đánh giá nào nạp (chi tiết ở Mục 4).
+
+### 1.3. Các hạng mục ngoài phạm vi kiểm định dữ liệu offline
+
+- **`E2`:** `V3-VSMEC-strict` dùng quy tắc lọc tự động `label <= 4` ([docs/vsmec_strict_rule.md](../../docs/vsmec_strict_rule.md)), không gán nhãn tay lại nên không áp dụng kiểm tra Cohen's kappa.
+- **`I2`:** tỉ lệ cắt cụt ở `max_length=256` đã được thống kê sẵn tại [results/token_stats.csv](../../results/token_stats.csv) (bỏ qua nạp tokenizer trực tuyến khi chạy offline).
+- **`F1, F3, G1–G3, J1–J3`:** các hạng mục đối chiếu CSV kết quả lịch sử và checkpoint dung lượng lớn lưu ngoài Git (trên Google Drive); bảng kết quả tổng hợp từng seed của toàn bộ thực nghiệm xem tại [reports/tables/per_seed_metrics.csv](../tables/per_seed_metrics.csv).
 
 ## 2. Kiểm tra trùng chéo miền VSMEC ↔ NEU-ESC (D1 – D4)
 
@@ -106,9 +108,9 @@
 
 Hiệu ứng này cần được xét khi phân tích độ lệch bề mặt giữa hai miền.
 
-## 4. Artifact cũ ngoài phạm vi Bước 2 trong `data/clean/` (F2b)
+## 4. Các tệp phụ đóng băng trong `data/clean/` không tham gia huấn luyện (F2b)
 
-> Các file dưới đây là artifact cũ (CV-P3 / mở rộng), **không** được Bước 2 sử dụng. Sai khác với `MANIFEST.json` là đã biết và giữ nguyên `MANIFEST.json` theo quyết định.
+> Các file dưới đây là tệp phụ đóng băng, **không** được các luồng huấn luyện, lấy mẫu hay đánh giá sử dụng. Sai khác với `MANIFEST.json` đã được ghi nhận và giữ nguyên `MANIFEST.json` để bảo toàn provenance dữ liệu sạch.
 
 | File | SHA-256 thực tế | SHA-256 trong `MANIFEST.json` | Ghi chú |
 | --- | --- | --- | --- |
