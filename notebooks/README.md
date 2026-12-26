@@ -1,23 +1,19 @@
 # Notebooks
 
-Các Google Colab notebook chạy thực nghiệm trên GPU (đặt tên theo đúng mục đích thực nghiệm).
+Các Google Colab notebook chạy thực nghiệm trên GPU, được đánh số theo đúng thứ tự thực thi (`01` → `11`).
 
-## Đánh giá Zero-shot & Chuyển giao tuần tự 100% (`PhoBERT` & `ViSoBERT`)
-- [zeroshot_transfer_eval_colab.ipynb](zeroshot_transfer_eval_colab.ipynb): Suy luận Zero-shot hai chiều (`VSMEC ↔ NEU-ESC`), đối chiếu tham chiếu nội miền và ước lượng Bootstrap 2 tầng (`10.000` mẫu).
-- [sequential_transfer_100pct_colab.ipynb](sequential_transfer_100pct_colab.ipynb): Dò LR, chạy chính chuyển giao tuần tự `SA/SB` (`5` seed), đối chứng `C0N/C0V` (`3` seed) và kiểm định Holm (`m = 4`) ở mức 100%.
-
-## Chuyển giao theo mức tài nguyên dữ liệu đích (`ViSoBERT`)
-- [gpu_smoke_check_colab.ipynb](gpu_smoke_check_colab.ipynb): Kiểm tra môi trường GPU, lưu/nạp checkpoint, `resume` và `SKIP`.
-- [visobert_lr_sweep_10pct_colab.ipynb](visobert_lr_sweep_10pct_colab.ipynb): Dò `learning rate` trên tập validation 10% (`seed 0`), xuất `selection_p1_lr.json`.
-- [visobert_transfer_10pct_colab.ipynb](visobert_transfer_10pct_colab.ipynb): Chạy `DFT`, `C0`, `Seq` ở mức 10% (`26` lượt).
-- [visobert_transfer_25_50pct_colab.ipynb](visobert_transfer_25_50pct_colab.ipynb): Chạy `DFT`, `C0`, `Seq` ở mức 25% và 50% (`52` lượt).
-- [visobert_llrd_lora_and_transfer_100pct_colab.ipynb](visobert_llrd_lora_and_transfer_100pct_colab.ipynb): Dò siêu tham số và chạy chính `Seq + LLRD`, `Seq + LoRA` (10% hai chiều) cùng mốc 100% chiều A.
-- [visobert_transfer_100pct_colab.ipynb](visobert_transfer_100pct_colab.ipynb): Chạy mốc 100% chiều B (`DFT`, `C0`, `Seq`) và `C0` 100% chiều A.
-
-## Mở rộng miền nguồn & Đối chiếu kiến trúc (mức 10%)
-- [visobert_vsfc_source_10pct_colab.ipynb](visobert_vsfc_source_10pct_colab.ipynb): Mở rộng miền nguồn `UIT-VSFC` (`5` lượt nguồn + `10` lượt đích `SC/SD` ở mức 10%).
-- [xlmr_transfer_10pct_colab.ipynb](xlmr_transfer_10pct_colab.ipynb): Đối chiếu mô hình đa ngôn ngữ `XLM-RoBERTa-base` ở mức 10%.
-- [qwen_zeroshot_fewshot_10pct_colab.ipynb](qwen_zeroshot_fewshot_10pct_colab.ipynb): Đối chiếu `Qwen2.5-7B-Instruct` zero-shot và few-shot ở mức 10%.
+## Thực nghiệm chính (`01` → `11`)
+1. [01_gpu_smoke_check_colab.ipynb](01_gpu_smoke_check_colab.ipynb): Kiểm tra môi trường GPU, lưu/nạp checkpoint, `resume` và `SKIP`.
+2. [02_zeroshot_transfer_eval_colab.ipynb](02_zeroshot_transfer_eval_colab.ipynb): Suy luận Zero-shot hai chiều (`VSMEC ↔ NEU-ESC`), đối chiếu tham chiếu nội miền và ước lượng Bootstrap 2 tầng (`10.000` mẫu).
+3. [03_sequential_transfer_100pct_colab.ipynb](03_sequential_transfer_100pct_colab.ipynb): Dò LR, chạy chính chuyển giao tuần tự `SA/SB` (`5` seed), đối chứng `C0N/C0V` (`3` seed) và kiểm định Holm (`m = 4`) ở mức 100%.
+4. [04_visobert_lr_sweep_10pct_colab.ipynb](04_visobert_lr_sweep_10pct_colab.ipynb): Dò `learning rate` trên tập validation 10% (`seed 0`), xuất `selection_p1_lr.json`.
+5. [05_visobert_transfer_10pct_colab.ipynb](05_visobert_transfer_10pct_colab.ipynb): Chạy `DFT`, `C0`, `Seq` ở mức 10% (`26` lượt).
+6. [06_visobert_transfer_25_50pct_colab.ipynb](06_visobert_transfer_25_50pct_colab.ipynb): Chạy `DFT`, `C0`, `Seq` ở mức 25% và 50% (`52` lượt).
+7. [07_visobert_llrd_lora_and_transfer_100pct_colab.ipynb](07_visobert_llrd_lora_and_transfer_100pct_colab.ipynb): Dò siêu tham số và chạy chính `Seq + LLRD`, `Seq + LoRA` (10% hai chiều) cùng mốc 100% chiều A.
+8. [08_visobert_transfer_100pct_colab.ipynb](08_visobert_transfer_100pct_colab.ipynb): Chạy mốc 100% chiều B (`DFT`, `C0`, `Seq`) và `C0` 100% chiều A.
+9. [09_xlmr_transfer_10pct_colab.ipynb](09_xlmr_transfer_10pct_colab.ipynb): Đối chiếu mô hình đa ngôn ngữ `XLM-RoBERTa-base` ở mức 10%.
+10. [10_qwen_zeroshot_fewshot_10pct_colab.ipynb](10_qwen_zeroshot_fewshot_10pct_colab.ipynb): Đối chiếu `Qwen2.5-7B-Instruct` zero-shot và few-shot ở mức 10%.
+11. [11_visobert_vsfc_source_10pct_colab.ipynb](11_visobert_vsfc_source_10pct_colab.ipynb): Mở rộng miền nguồn `UIT-VSFC` (`5` lượt nguồn + `10` lượt đích `SC/SD` ở mức 10%).
 
 ## Huấn luyện checkpoint nguồn lịch sử (`notebooks/source_checkpoints/`)
 Các notebook sinh 4 bộ checkpoint nguồn (`5` seed/nhóm) trên các nhánh lịch sử tương ứng, đã được **ghim cứng đúng commit SHA thực thi gốc** để bảo toàn khả năng tái lập và tránh clone nhầm commit lỗi ngày 12/11:
