@@ -1,8 +1,8 @@
-# Báo cáo Task 03: Kiểm định tập con phân tầng lồng nhau (Phase 2)
+# Báo cáo Kiểm định Tập con Phân tầng Lồng nhau
 
-**Kết luận cổng Task 03:** **PASS (ĐẠT TOÀN BỘ 5 CỔNG S1–S5 — SẴN SÀNG SANG TASK 04 & TASK 05)**
+**Kết luận kiểm định:** **PASS** (đạt toàn bộ 5 cổng `S1–S5`).
 
-> Sinh tự động từ `scripts/make_phase2_subsets.py` (`phase2-subsets-v1`, RNG `PCG64([20261126, dataset_code, seed, class_id])`). Dữ liệu đóng băng `data/clean/` và `data/splits/` giữ nguyên 100%; `dev` và `test` cố định không rút mẫu.
+> Sinh tự động từ `scripts/generate_stratified_subsets.py` (`phase2-subsets-v1`, RNG `PCG64([20261126, dataset_code, seed, class_id])`). Dữ liệu đóng băng `data/clean/` và `data/splits/` giữ nguyên 100%; `dev` và `test` cố định không rút mẫu.
 
 ## 1. Tổng hợp 5 cổng kiểm định bắt buộc (`[S1]–[S5]`)
 
@@ -62,5 +62,5 @@
 | `s4` | 277 | 78 | 47 | 16 | 20 | 53 | 12 | 51 | `Surprise` | **12** | **True** |
 
 - **Đánh giá điều kiện mức 5% UIT-VSMEC (V7):** Lớp nhỏ nhất trên toàn bộ 5 seed là `Surprise` với **`12` mẫu** (`≥ 5` mẫu → **đủ điều kiện kỹ thuật về số mẫu tối thiểu: `True`**).
-- **Chuyển tiếp sang Task 04:** Mức `5%` của cả UIT-VSMEC (`277` câu) và NEU-ESC (`1.152` câu) vẫn là hạng mục **tùy chọn theo ngân sách GPU** (+26 cấu hình lõi), quyết định bật/tắt chính thức tại **Task 04**.
-- **Chuyển tiếp sang Task 05:** Thành viên 2 sử dụng trực tiếp hàm `src.phase2.subsets.load_phase2_target_splits(dataset, fraction, seed)` đọc từ `data/subsets_phase2/` + `MANIFEST.json`.
+- **Phạm vi thực nghiệm chính:** Mức `5%` đạt điều kiện kỹ thuật về số mẫu tối thiểu (`Surprise = 12 ≥ 5`) và được lưu sẵn trong bộ tập con; các thực nghiệm chính chạy trên các mốc `10%`, `25%`, `50%` và `100%`.
+- **Hàm nạp trong mã nguồn:** `src.transfer.subsets.load_phase2_target_splits(dataset, fraction, seed)` đọc từ `data/stratified_subsets/` và kiểm tra mã băm theo `MANIFEST.json`.

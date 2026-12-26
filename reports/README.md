@@ -1,11 +1,9 @@
 # Reports
 
 ## Kiểm định dữ liệu & mã nguồn (`reports/audits/`)
-- [audits/data_readiness_report.md](audits/data_readiness_report.md): Kiểm định tính sẵn sàng dữ liệu, chống trùng lặp nội bộ và rò rỉ chéo tập chia.
-- [audits/resource_inventory.md](audits/resource_inventory.md): Kiểm kê mã nguồn, cấu hình và dữ liệu đầu vào.
+- [audits/data_readiness_report.md](audits/data_readiness_report.md): Kiểm định tính sẵn sàng dữ liệu, chống trùng lặp nội bộ, rò rỉ chéo tập chia và danh sách 2 cặp trùng gần ([audits/near_duplicate_exclude_ids.csv](audits/near_duplicate_exclude_ids.csv)).
 - [audits/data_clean_audit.md](audits/data_clean_audit.md): Kiểm định mã băm dữ liệu sạch ([audits/clean_manifest_audit.json](audits/clean_manifest_audit.json)) và quy trình tiền xử lý.
 - [audits/stratified_subsets_audit.md](audits/stratified_subsets_audit.md): Kiểm định các tập con phân tầng lồng nhau `5% ⊂ 10% ⊂ 25% ⊂ 50%` ([audits/vsmec_5pct_class_counts.csv](audits/vsmec_5pct_class_counts.csv)).
-- [audits/legacy_branch_audit/README.md](audits/legacy_branch_audit/README.md): Biên bản kiểm toán các nhánh thử nghiệm cũ.
 
 ## Báo cáo thực nghiệm (`reports/experiments/`)
 - [experiments/visobert_lr_sweep_10pct.md](experiments/visobert_lr_sweep_10pct.md): Kết quả dò `learning rate` trên validation mức 10% (`04_visobert_lr_sweep_10pct`).

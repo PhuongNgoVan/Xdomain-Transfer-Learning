@@ -1,6 +1,6 @@
-# Báo cáo Kiểm tra Sẵn sàng Dữ liệu & Checkpoint cho Bước 2 (Zero-Shot VSMEC ↔ NEU-ESC)
+# Báo cáo Kiểm định Toàn vẹn Dữ liệu, Trùng lặp và Phân bố Nhãn (UIT-VSMEC ↔ NEU-ESC)
 
-**Kết luận cổng:** `CHƯA SẴN SÀNG: F1, F3, G1, G2`
+> Phạm vi kiểm định: toàn vẹn dữ liệu, chống trùng lặp/rò rỉ và phân bố nhãn trên dữ liệu sạch đóng băng (nhóm kiểm tra dữ liệu `A1–E3`, `F2`, `H1–H4`, `I1`, `I3–I4` đều **PASS**; các cổng kiểm tra tệp kết quả/checkpoint cục bộ `F1, F3, G1–G3, I2, J1–J3` không áp dụng trong phiên kiểm định dữ liệu offline).
 
 ## 1. Bảng tổng hợp kết quả kiểm tra (A1 – J3)
 
@@ -63,7 +63,7 @@
 | `neuesc_test` | 28482 | `neutral` (1) | `neutral` (1) | `vsmec_train` | `[3607]` | `Other` (6) | `neutral` (1) | **True** | `vật chất quyết định ý thức` |
 
 - **Tỉ lệ câu bị ảnh hưởng nếu kiểm tra độ nhạy:** `vsmec_test` = **1/692** (0.1445%); `neuesc_test` = **1/6613** (0.0151%).
-- **Quyết định đã chốt:** Giữ nguyên dữ liệu đóng băng, không loại bỏ câu nào khỏi tập test gốc. Hai ID vi phạm được xuất ra [near_duplicate_exclude_ids.csv](near_duplicate_exclude_ids.csv) để Bước 2 chạy thêm một lượt độ nhạy song song với lượt đầy đủ.
+- **Quyết định đã chốt:** Giữ nguyên dữ liệu đóng băng, không loại bỏ câu nào khỏi tập test gốc. Hai ID vi phạm được xuất ra [near_duplicate_exclude_ids.csv](near_duplicate_exclude_ids.csv) để đánh giá độ nhạy song song với tập test đầy đủ.
 
 ## 3. Phân bố nhãn, độ lệch tiên nghiệm và độ lệch bề mặt (H1 – H4)
 
@@ -104,7 +104,7 @@
 | NEU-ESC | `dev` | 3305 | 98.70% | 98.70% | 0.00% | 25.12 | 82.0 | 99.97% |
 | NEU-ESC | `test` | 6613 | 98.53% | 98.53% | 0.00% | 26.02 | 89.0 | 100.00% |
 
-Hiệu ứng này cần được xét ở phần "độ lệch nội tại" của Bước 2.
+Hiệu ứng này cần được xét khi phân tích độ lệch bề mặt giữa hai miền.
 
 ## 4. Artifact cũ ngoài phạm vi Bước 2 trong `data/clean/` (F2b)
 
@@ -118,24 +118,3 @@ Hiệu ứng này cần được xét ở phần "độ lệch nội tại" củ
 | `polarity_nhat.csv` | `a22f50bcd290569e65e943b2e2c1c575b176762fd1941560458841d237df98da` | `bba9a68c2af398bdca44eccf6fea1194802f26b641fa1455c8ddbe7eddfc6834` | lệch MANIFEST |
 | `vsfc_test_clean.csv` | `e6873a782eb1368b85a46fcabee091aa081a174f01fdc759951558aba4ed6023` | `e6873a782eb1368b85a46fcabee091aa081a174f01fdc759951558aba4ed6023` | khớp MANIFEST |
 | `vsmec_clean_report.json` | `7071ea3ec51d3a8a72e597e39225757b139a33003758e6f52400b94dd4b59dd8` | không có | không có trong MANIFEST |
-
-## 5. Đoạn mã Colab kiểm tra checkpoint & tokenizer trên Drive (nhóm I2 & J1–J3)
-
-```python
-from google.colab import drive
-drive.mount('/content/drive')
-
-# Chỉnh lại đường dẫn repo & thư mục Drive thực tế của bạn:
-%cd /content/Xdomain-Transfer-Learning
-!git checkout p1
-
-!python -m scripts.check_step2_data \
-  --results-glob '/content/drive/MyDrive/xdomain_results/**/*.csv' \
-  --with-tokenizer \
-  --check-ckpt \
-  --reload-check \
-  --ckpt-root-vsmec-phobert '/content/drive/MyDrive/xdomain_ckpts/stage1' \
-  --ckpt-root-vsmec-visobert '/content/drive/MyDrive/xdomain_ckpts/stage1' \
-  --ckpt-root-neu3-phobert '/content/drive/MyDrive/xdomain_ckpts/neu3' \
-  --ckpt-root-neu3-visobert '/content/drive/MyDrive/xdomain_ckpts/neu3'
-```
