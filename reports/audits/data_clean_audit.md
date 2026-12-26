@@ -10,16 +10,15 @@
 - `data/splits/MANIFEST.json`: trạng thái tổng **`PASS`** (`12` mục).
 - File nằm trên đĩa `data/clean/` nhưng không có trong `MANIFEST.json`: `3` file (`manifest_run1.json`, `polarity_key.csv`, `vsmec_clean_report.json`).
 
-### 1.1. Điều tra riêng `polarity_long.csv` và `polarity_nhat.csv`
+### 1.1. Ghi chú về `polarity_long.csv` và `polarity_nhat.csv` trong `data/clean/`
 
-| File | Kích thước (bytes) | Số dòng | Nhãn đã điền | SHA-256 trong `data/clean/MANIFEST.json` | SHA-256 thực tế trên đĩa | Khớp `results/polarity/polarity_files_hash.json`? |
-|---|---:|---:|---:|---|---|---|
-| `polarity_long.csv` | 6863 | 100 | 100 | `bba9a68c2af398bd...` | `054ffc6808815a79...` | **True** |
-| `polarity_nhat.csv` | 6863 | 100 | 100 | `bba9a68c2af398bd...` | `a22f50bcd290569e...` | **True** |
+| File | Kích thước (bytes) | Số dòng | SHA-256 trong `data/clean/MANIFEST.json` | SHA-256 thực tế trên đĩa | Tham gia train/dev/test? |
+|---|---:|---:|---|---|---|
+| `polarity_long.csv` | 6863 | 100 | `bba9a68c2af398bd...` | `054ffc6808815a79...` | **Không** |
+| `polarity_nhat.csv` | 6863 | 100 | `bba9a68c2af398bd...` | `a22f50bcd290569e...` | **Không** |
 
-- **Nguyên nhân:** Mã hash trùng trong data/clean/MANIFEST.json phản ánh ảnh chụp file mẫu trống trước khi hai người gán nhãn (Long, Nhật) điền cột polarity_label; sau khi gán nhãn, hash thật của từng file đã được lưu khớp tại results/polarity/polarity_files_hash.json nhưng data/clean/MANIFEST.json đóng băng không được ghi đè.
-- **Ảnh hưởng đến huấn luyện & lấy mẫu:** KHÔNG ảnh hưởng đến việc lấy mẫu hoặc huấn luyện trên UIT-VSMEC và NEU-ESC (hai file polarity chỉ phục vụ gán nhãn kiểm chứng cực tính, không tham gia nạp train/dev/test).
-- **Quy ước áp dụng:** Giữ nguyên `data/clean/MANIFEST.json` đóng băng để bảo toàn provenance dữ liệu gốc; sử dụng `results/polarity/polarity_files_hash.json` khi đối chiếu artifact gán nhãn polarity.
+- **Nguyên nhân:** Mã hash trùng trong `data/clean/MANIFEST.json` phản ánh ảnh chụp file mẫu trống trước khi điền nhãn cho một thử nghiệm phụ ban đầu; `data/clean/MANIFEST.json` được giữ đóng băng không ghi đè để bảo toàn provenance dữ liệu sạch.
+- **Ảnh hưởng đến huấn luyện & lấy mẫu:** **0%** — hai file này (cùng `polarity_key.csv`) không tham gia nạp train/dev/test hay lấy mẫu phân tầng của `UIT-VSMEC`, `NEU-ESC` hoặc `UIT-VSFC`. Toàn bộ thực nghiệm đánh giá cực tính sử dụng `HARD_MERGE_RULE` kết hợp đa góc nhìn `V7`, `V5`, `V3-noSurprise` và `V3-VSMEC-strict`.
 
 ## 2. Toàn vẹn dữ liệu Train / Dev / Test, Phân phối nhãn & Dự báo mức 5%
 

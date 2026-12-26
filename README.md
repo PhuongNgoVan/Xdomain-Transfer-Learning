@@ -7,12 +7,12 @@ Nghiên cứu chuyển giao liên miền hai chiều giữa **UIT-VSMEC** (7 l�
 ## Cấu trúc thư mục
 
 - `configs/`: Cấu hình thực nghiệm và kiểm định dữ liệu (YAML).
-- `data/`: Dữ liệu đã làm sạch (`clean/`, `vsfc_source/`), tập chia cố định (`splits/`), tập con phân tầng lồng nhau (`stratified_subsets/`) và ma trận cực tính (`wtrans/`).
+- `data/`: Dữ liệu đã làm sạch (`clean/`, `vsfc_source/`), tập chia cố định (`splits/`) và tập con phân tầng lồng nhau (`stratified_subsets/`).
 - `src/`: Mã nguồn chính (`common`, `data`, `eval`, `plm`, `zs`, `seq`, `stats`, `transfer`, `vsfc_ext`).
 - `scripts/`: Script kiểm định dữ liệu, tạo tập con phân tầng và xuất bảng kết quả.
 - `notebooks/`: Google Colab notebook chạy từng thực nghiệm trên GPU ([notebooks/README.md](notebooks/README.md)).
 - `reports/`: Báo cáo kiểm định dữ liệu (`audits/`), báo cáo thực nghiệm (`experiments/`, `multilingual_and_llm/`) và bảng kết quả từng seed (`tables/`).
-- `results/`: Thống kê độ dài token và kết quả thẩm định cực tính (`polarity/`).
+- `results/`: Thống kê độ dài token (`token_stats.csv`) và lưu trữ chi tiết từng lượt chạy thực nghiệm (`phase2/`).
 - `docs/`: Giao thức ánh xạ nhãn ([docs/label_mapping_protocol.md](docs/label_mapping_protocol.md)), lấy mẫu ([docs/data_sampling_protocol.md](docs/data_sampling_protocol.md)), hướng dẫn tái lập ([docs/reproducibility_guide.md](docs/reproducibility_guide.md)) và quy tắc đánh giá.
 
 ## Cài đặt môi trường

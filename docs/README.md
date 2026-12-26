@@ -6,4 +6,3 @@ Giao thức và quy tắc đánh giá:
 - [vsmec_strict_rule.md](vsmec_strict_rule.md), [label_mapping_protocol.md](label_mapping_protocol.md): Quy tắc chấm điểm `V3-VSMEC-strict` và chuẩn ánh xạ nhãn / phân phối lớp.
 - [data_sampling_protocol.md](data_sampling_protocol.md): Giao thức lấy mẫu phân tầng lồng nhau `10%–100%`.
 - [reproducibility_guide.md](reproducibility_guide.md): Tổng hợp đóng góp và bản đồ tái lập công bố GitHub.
-- [wtrans_rule.md](wtrans_rule.md), [polarity_adjudication.md](polarity_adjudication.md): Thẩm định cực tính và ma trận `W_trans`.

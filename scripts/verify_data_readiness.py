@@ -47,8 +47,29 @@ from src.common.constants import (
 from src.common.hashing import hash_text, sha256_file
 from src.common.schema import SPLIT_COLUMNS
 from src.common.textnorm import normalize_text
-from src.data.polarity_kappa import compute_po_and_kappa
 from src.data.preprocess import _GENERIC_EMOJI_RE, UNICODE_EMOJI_MAP, preprocess_text
+
+
+def _compute_po_and_kappa(
+    a: Sequence[int],
+    b: Sequence[int],
+    labels: Sequence[int] = (NEG, NEU, POS),
+) -> Tuple[float, float, float]:
+    """Compute observed agreement `po`, expected agreement `pe`, and unweighted Cohen's kappa."""
+    a_arr = np.asarray(a, dtype=int)
+    b_arr = np.asarray(b, dtype=int)
+    if len(a_arr) != len(b_arr) or len(a_arr) == 0:
+        raise ValueError("Input label sequences must be non-empty and of equal length.")
+    n = float(len(a_arr))
+    po = float(np.sum(a_arr == b_arr)) / n
+    pe = 0.0
+    for k in labels:
+        pa_k = float(np.sum(a_arr == k)) / n
+        pb_k = float(np.sum(b_arr == k)) / n
+        pe += pa_k * pb_k
+    if abs(1.0 - pe) < 1e-15:
+        return po, pe, float("nan")
+    return po, pe, float((po - pe) / (1.0 - pe))
 
 LEVEL_BLOCKER = "BLOCKER"
 LEVEL_WARN = "WARN"
@@ -1498,7 +1519,7 @@ def validate_vsmec_strict_file(
     else:
         c1, c2 = annot_cols[0], annot_cols[1]
         a, b = parsed_cols[c1], parsed_cols[c2]
-        po, pe, kappa = compute_po_and_kappa(a, b)
+        po, pe, kappa = _compute_po_and_kappa(a, b)
         kappa_warn = bool(not math.isnan(kappa) and kappa < 0.60)
         warn_note = " (WARN: kappa < 0.60)" if kappa_warn else ""
         results.append(
