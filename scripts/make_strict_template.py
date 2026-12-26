@@ -58,7 +58,7 @@ def build_strict_template_df(
 
 def generate_strict_template(
     vsmec_test_path: Path = Path("data/clean/vsmec_test.csv"),
-    output_path: Path = Path("reports/step2/strict_annotation_template.csv"),
+    output_path: Path = Path("reports/audits/strict_annotation_template.csv"),
     n_samples: int = 100,
     seed: int = 42,
     generate: bool = False,
@@ -103,8 +103,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("reports/step2/strict_annotation_template.csv"),
-        help="Đường dẫn xuất file mẫu (mặc định: reports/step2/strict_annotation_template.csv).",
+        default=Path("reports/audits/strict_annotation_template.csv"),
+        help="Đường dẫn xuất file mẫu (mặc định: reports/audits/strict_annotation_template.csv).",
     )
     parser.add_argument(
         "--n-samples",

@@ -15,7 +15,7 @@ def validate_probabilities(probs, num_labels=None):
 
 def aggregate_probs_7to3(probs7):
     # Reuse the existing verified probability aggregator rather than another merge rule.
-    from scripts.check_step2_data import aggregate_probs_7to3 as shared_aggregate
+    from scripts.verify_data_readiness import aggregate_probs_7to3 as shared_aggregate
     return shared_aggregate(validate_probabilities(probs7, 7))
 
 

@@ -15,13 +15,13 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_prep = sub.add_parser("prepare-data", help="Clean raw UIT-VSFC train/dev into data/vsfc_source/")
-    p_prep.add_argument("--config", default="configs/phase2_vsfc_ext.yaml")
+    p_prep.add_argument("--config", default="configs/vsfc_source_transfer.yaml")
     p_prep.add_argument("--raw-dir", default="data/raw")
     p_prep.add_argument("--clean-dir", default="data/clean")
     p_prep.add_argument("--out-dir", default="data/vsfc_source")
 
     p_s1 = sub.add_parser("train-stage1", help="Train ViSoBERT Stage-1 checkpoint on 100% UIT-VSFC")
-    p_s1.add_argument("--config", default="configs/phase2_vsfc_ext.yaml")
+    p_s1.add_argument("--config", default="configs/vsfc_source_transfer.yaml")
     p_s1.add_argument("--seed", type=int, required=True)
     p_s1.add_argument("--lr", type=float, default=None)
     p_s1.add_argument("--vsfc-source-dir", default="data/vsfc_source")
@@ -34,7 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_s1.add_argument("--allow-cpu-fp32", action="store_true")
 
     p_s2 = sub.add_parser("train-stage2", help="Train Stage-2 sequential transfer from UIT-VSFC checkpoint")
-    p_s2.add_argument("--config", default="configs/phase2_vsfc_ext.yaml")
+    p_s2.add_argument("--config", default="configs/vsfc_source_transfer.yaml")
     p_s2.add_argument("--direction", choices=("SC", "SD"), required=True)
     p_s2.add_argument("--seed", type=int, required=True)
     p_s2.add_argument("--lr", type=float, default=None)
@@ -42,7 +42,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_s2.add_argument("--stage1-hash-manifest", default=None)
     p_s2.add_argument("--selection-p1-path", default=None)
     p_s2.add_argument("--clean-dir", default="data/clean")
-    p_s2.add_argument("--subsets-dir", default="data/subsets_phase2")
+    p_s2.add_argument("--subsets-dir", default="data/stratified_subsets")
     p_s2.add_argument("--results-dir", default="results/vsfc_ext")
     p_s2.add_argument("--ckpt-out-dir", default="checkpoints/vsfc_ext")
     p_s2.add_argument("--max-examples", type=int, default=None)
@@ -51,7 +51,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_s2.add_argument("--allow-cpu-fp32", action="store_true")
 
     p_ana = sub.add_parser("analyze", help="Export 5 exploratory CSV tables and Markdown report")
-    p_ana.add_argument("--config", default="configs/phase2_vsfc_ext.yaml")
+    p_ana.add_argument("--config", default="configs/vsfc_source_transfer.yaml")
     p_ana.add_argument("--results-dir", required=True)
     p_ana.add_argument("--core10-dir", required=True)
     p_ana.add_argument("--clean-dir", default="data/clean")

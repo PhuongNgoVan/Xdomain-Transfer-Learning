@@ -1,6 +1,6 @@
 """Sequential transfer CLI; no real runs are launched on import."""
 import argparse
-from src.seq.stage2 import run_stage2
+from src.seq.target_finetune import run_stage2
 
 
 def main(argv=None):

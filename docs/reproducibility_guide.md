@@ -13,13 +13,13 @@ Tài liệu đối chiếu các trục đóng góp khoa học của nghiên cứ
 
 | Thành phần | Vị trí trong repository | Nội dung |
 | :--- | :--- | :--- |
-| **Giao thức & cấu hình** | [configs/phase2.yaml](../configs/phase2.yaml), [configs/phase2_vsfc_ext.yaml](../configs/phase2_vsfc_ext.yaml), [configs/phase2_subsets.yaml](../configs/phase2_subsets.yaml) | Siêu tham số, lưới sweep, luật chọn dev, kiểm định Bootstrap & Holm `m = 2` |
-| **Dữ liệu & tập con ID** | `data/clean/`, `data/subsets_phase2/`, `data/vsfc_source/` | Tập sạch, 40 tệp ID phân tầng `s0..4`, mã băm `MANIFEST.json` |
+| **Giao thức & cấu hình** | [configs/transfer.yaml](../configs/transfer.yaml), [configs/vsfc_source_transfer.yaml](../configs/vsfc_source_transfer.yaml), [configs/stratified_subsets.yaml](../configs/stratified_subsets.yaml) | Siêu tham số, lưới sweep, luật chọn validation, kiểm định Bootstrap & Holm `m = 2` |
+| **Dữ liệu & tập con ID** | `data/clean/`, `data/stratified_subsets/`, `data/vsfc_source/` | Tập sạch, 40 tệp ID phân tầng `s0..4`, mã băm `MANIFEST.json` |
 | **Ánh xạ nhãn & lấy mẫu** | [docs/label_mapping_protocol.md](label_mapping_protocol.md), [docs/data_sampling_protocol.md](data_sampling_protocol.md) | Quy tắc ánh xạ `V7/V5/V3/strict`, phân phối lớp, quy trình rút mẫu `10–100%` |
-| **Mã nguồn huấn luyện & thống kê** | `src/phase2/`, `src/vsfc_ext/`, `src/stats/`, `src/seq/`, `src/zs/` | Trainer `DFT/C0/Seq/LLRD/LoRA`, thực nghiệm `UIT-VSFC`, Bootstrap `10.000` mẫu & Holm |
-| **Notebook GPU Colab** | [notebooks/README.md](../notebooks/README.md) (`01` → `07`, `phase2_task11_*`) | Toàn bộ script chạy Colab có kiểm tra hash đóng băng đầu/cuối phiên |
-| **Kết quả từng seed & chi phí** | [reports/phase2/tables/per_seed_metrics_phase2.csv](../reports/phase2/tables/per_seed_metrics_phase2.csv), [per_seed_cost_phase2.csv](../reports/phase2/tables/per_seed_cost_phase2.csv) | Kết quả từng `run_id` / `seed` theo mọi góc nhìn nhãn cùng VRAM, GPU-giờ, tham số |
-| **Báo cáo phân tích theo đợt** | [reports/README.md](../reports/README.md) (`00` → `08`) | Báo cáo tổng hợp và biên bản quyết định [reports/phase2/decisions.md](../reports/phase2/decisions.md) |
+| **Mã nguồn huấn luyện & thống kê** | `src/transfer/`, `src/vsfc_ext/`, `src/stats/`, `src/seq/`, `src/zs/` | Trainer `DFT/C0/Seq/LLRD/LoRA`, thực nghiệm `UIT-VSFC`, Bootstrap `10.000` mẫu & Holm |
+| **Notebook GPU Colab** | [notebooks/README.md](../notebooks/README.md) | Toàn bộ notebook chạy Colab có kiểm tra hash đóng băng đầu/cuối phiên |
+| **Kết quả từng seed & chi phí** | [reports/tables/per_seed_metrics.csv](../reports/tables/per_seed_metrics.csv), [reports/tables/per_seed_cost.csv](../reports/tables/per_seed_cost.csv) | Kết quả từng `run_id` / `seed` theo mọi góc nhìn nhãn cùng VRAM, GPU-giờ, tham số |
+| **Báo cáo kiểm định & phân tích** | [reports/README.md](../reports/README.md) | Báo cáo kiểm định (`audits/`), báo cáo thực nghiệm (`experiments/`, `multilingual_and_llm/`) và [protocol_decisions.md](../reports/experiments/protocol_decisions.md) |
 
 ## 3. Lệnh kiểm chứng nhanh sau khi clone
 
@@ -27,6 +27,6 @@ Tài liệu đối chiếu các trục đóng góp khoa học của nghiên cứ
 # 1. Kiểm tra cú pháp toàn bộ mã nguồn và script
 .venv/Scripts/python.exe -X utf8 -m compileall -q src scripts
 
-# 2. Kiểm tra CLI thực nghiệm Giai đoạn 2
-.venv/Scripts/python.exe -X utf8 -m src.phase2.cli --help
+# 2. Kiểm tra CLI thực nghiệm chuyển giao theo mức tài nguyên
+.venv/Scripts/python.exe -X utf8 -m src.transfer.cli --help
 ```

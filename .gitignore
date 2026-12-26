@@ -1,6 +1,8 @@
 data/raw/
 results/phase2/
+results/transfer/
 tasks/
+tests/
 *.docx
 ~$*.docx
 
@@ -8,10 +10,10 @@ tasks/
 __pycache__/
 .pytest_cache/
 
-tests/
-
 !README.md
 data/clean_underthesea_backup/
 data/clean/manifest_run1.json
 reports/step2/inputs/
+reports/audits/inputs/
 docs/workflow_phase2_resource_transfer.md
+reports/word_drafts/

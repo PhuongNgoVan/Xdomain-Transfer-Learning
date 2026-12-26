@@ -1,0 +1,11 @@
+# Task 11 XLM-R LR sweep template — dev-only, seed 0.
+# Override --direction, --method, --lr per run.
+# python -m src.transfer.cli --config configs/xlmr_sweep_10pct.yaml \
+#     --direction SA --method dft --lr 2e-5
+protocol_config: transfer.yaml
+run:
+  backbone: XLMR
+  fraction: 10
+  seed: 0
+  run_mode: sweep
+  no_save_ckpt: true

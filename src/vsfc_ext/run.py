@@ -16,10 +16,10 @@ import yaml
 
 from src.common.hashing import sha256_file
 from src.common.seed import set_seed
-from src.phase2.models import artifact_path, count_model_parameters, file_hashes
-from src.phase2.protocol import canonical_digest, compute_dev_selection_score
-from src.phase2.run import atomic_json, hook_identity, required_views, score_view
-from src.phase2.trainer import Phase2Trainer
+from src.transfer.models import artifact_path, count_model_parameters, file_hashes
+from src.transfer.protocol import canonical_digest, compute_dev_selection_score
+from src.transfer.run import atomic_json, hook_identity, required_views, score_view
+from src.transfer.trainer import Phase2Trainer
 from src.plm.model_ckpt import Stage1Classifier, _find_encoder_weight_file
 from src.vsfc_ext.data import load_vsfc_stage1_splits, load_vsfc_stage2_target_data
 from src.vsfc_ext.protocol import (
@@ -113,7 +113,7 @@ def _check_existing_completion(
 
 
 def run_vsfc_stage1(
-    config_path: Union[str, Path] = "configs/phase2_vsfc_ext.yaml",
+    config_path: Union[str, Path] = "configs/vsfc_source_transfer.yaml",
     *,
     seed: int = 0,
     lr: Optional[float] = None,
@@ -215,7 +215,7 @@ def run_vsfc_stage1(
         set_seed(seed_i)
         model = Stage1Classifier(encoder, 3, dropout=cfg["training"]["dropout"])
         init_prov.update(count_model_parameters(model))
-        # Use target_domain="neuesc" for 3-class Macro-F1 dev selection without mutating src/phase2/protocol.py.
+        # Use target_domain="neuesc" for 3-class Macro-F1 dev selection without mutating src/transfer/protocol.py.
         trainer = Phase2Trainer(model, tokenizer, "neuesc", 3, seed_i, settings)
 
     fit = trainer.fit(data["train_texts"], data["train_labels"], data["dev_texts"], data["dev_labels"], work_dir)
@@ -407,7 +407,7 @@ def verify_vsfc_stage1_checkpoint(
 
 
 def run_vsfc_stage2_seq(
-    config_path: Union[str, Path] = "configs/phase2_vsfc_ext.yaml",
+    config_path: Union[str, Path] = "configs/vsfc_source_transfer.yaml",
     *,
     direction: str = "SC",
     seed: int = 0,
@@ -415,7 +415,7 @@ def run_vsfc_stage2_seq(
     stage1_ckpt_dir: Union[str, Path],
     stage1_hash_manifest: Optional[Union[str, Path]] = None,
     clean_dir: Union[str, Path] = "data/clean",
-    subsets_dir: Union[str, Path] = "data/subsets_phase2",
+    subsets_dir: Union[str, Path] = "data/stratified_subsets",
     results_dir: Union[str, Path] = "results/vsfc_ext",
     ckpt_out_dir: Union[str, Path] = "checkpoints/vsfc_ext",
     selection_p1_path: Optional[Union[str, Path]] = None,

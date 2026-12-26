@@ -12,8 +12,8 @@ from sklearn.metrics import f1_score
 
 from src.common.constants import EMOTIONS7, LABELS3, NEUESC_ORIG_TO_LABEL3
 from src.common.textnorm import normalize_text
-from src.phase2.protocol import VSMEC_V5_SCORE_LABELS, bootstrap_seed_sd_ratio
-from src.phase2.run import score_view
+from src.transfer.protocol import VSMEC_V5_SCORE_LABELS, bootstrap_seed_sd_ratio
+from src.transfer.run import score_view
 from src.seq.analysis import paired_gain
 from src.vsfc_ext.protocol import EXPECTED_SEEDS, load_vsfc_ext_config
 from src.zs.infer import _atomic_csv
@@ -193,7 +193,7 @@ def analyze_vsfc_extension(
     results_dir: Union[str, Path],
     core10_dir: Union[str, Path],
     *,
-    config_path: Union[str, Path] = "configs/phase2_vsfc_ext.yaml",
+    config_path: Union[str, Path] = "configs/vsfc_source_transfer.yaml",
     clean_dir: Union[str, Path] = "data/clean",
     raw_neuesc_full: Optional[Union[str, Path]] = None,
     out_tables_dir: Optional[Union[str, Path]] = None,
@@ -204,7 +204,7 @@ def analyze_vsfc_extension(
     res_root = Path(results_dir).resolve()
     core_root = Path(core10_dir).resolve()
     tables_dir = Path(out_tables_dir).resolve() if out_tables_dir is not None else (res_root / "tables")
-    report_path = Path(report_md_path).resolve() if report_md_path is not None else (res_root / "08_visobert_vsfc_source_10pct.md")
+    report_path = Path(report_md_path).resolve() if report_md_path is not None else (res_root / "visobert_vsfc_source_10pct.md")
 
     s1_csv = res_root / "vsfc_stage1_runs.csv"
     s2_csv = res_root / "vsfc_ext_runs.csv"

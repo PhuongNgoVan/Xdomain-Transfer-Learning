@@ -1,4 +1,4 @@
-"""Export unified, GitHub-publishable per-seed metrics & cost CSVs into `reports/phase2/tables/`.
+"""Export unified, GitHub-publishable per-seed metrics & cost CSVs into `reports/tables/`.
 
 Read-only over `results/phase2/`. Never modifies completed runs or frozen configs/data.
 """
@@ -87,9 +87,9 @@ def _discover_run_roots(results_phase2_dir: Path) -> List[tuple[str, Path, Path]
 
 def export_per_seed_tables(
     results_phase2_dir: Path = Path("results/phase2"),
-    out_dir: Path = Path("reports/phase2/tables"),
+    out_dir: Path = Path("reports/tables"),
 ) -> Dict[str, Any]:
-    """Collect per-seed metric rows and per-run cost/parameter telemetry into `reports/phase2/tables/`."""
+    """Collect per-seed metric rows and per-run cost/parameter telemetry into `reports/tables/`."""
     metric_frames: List[pd.DataFrame] = []
     cost_rows: List[Dict[str, Any]] = []
     seen_runs: set[tuple[str, str]] = set()
@@ -157,8 +157,8 @@ def export_per_seed_tables(
     )
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    metrics_out = out_dir / "per_seed_metrics_phase2.csv"
-    cost_out = out_dir / "per_seed_cost_phase2.csv"
+    metrics_out = out_dir / "per_seed_metrics.csv"
+    cost_out = out_dir / "per_seed_cost.csv"
     _atomic_csv(metrics_df, metrics_out)
     _atomic_csv(cost_df, cost_out)
     return {
@@ -173,7 +173,7 @@ def export_per_seed_tables(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=Path("results/phase2"))
-    parser.add_argument("--out-dir", type=Path, default=Path("reports/phase2/tables"))
+    parser.add_argument("--out-dir", type=Path, default=Path("reports/tables"))
     args = parser.parse_args()
     res = export_per_seed_tables(args.results_dir, args.out_dir)
     print(

@@ -1,6 +1,6 @@
 # Giao thức Ánh xạ Nhãn & Phân phối Dữ liệu (`label_mapping_protocol.md`)
 
-Tài liệu chuẩn hóa quy tắc ánh xạ nhãn và phân phối lớp của ba tập dữ liệu được dùng trong dự án, khớp trực tiếp với mã nguồn thực thi tại [src/common/constants.py](../src/common/constants.py), [src/phase2/protocol.py](../src/phase2/protocol.py) và [src/zs/views.py](../src/zs/views.py).
+Tài liệu chuẩn hóa quy tắc ánh xạ nhãn và phân phối lớp của ba tập dữ liệu được dùng trong dự án, khớp trực tiếp với mã nguồn thực thi tại [src/common/constants.py](../src/common/constants.py), [src/transfer/protocol.py](../src/transfer/protocol.py) và [src/zs/views.py](../src/zs/views.py).
 
 ## 1. Bảng ánh xạ nhãn cho `UIT-VSMEC` (7 lớp cảm xúc)
 
@@ -23,7 +23,7 @@ Tài liệu chuẩn hóa quy tắc ánh xạ nhãn và phân phối lớp của 
 ## 2. Ánh xạ nhãn cho `NEU-ESC` và `UIT-VSFC`
 
 - **`NEU-ESC` (`V3-NEU`, 3 lớp cực tính `{0=negative, 1=neutral, 2=positive}`):** Gộp nhãn `toxic (3)` gốc vào `negative (0)` (`NEUESC_ORIG_TO_LABEL3`: `0→neutral`, `1→positive`, `2→negative`, `3→negative`). Góc nhìn độ nhạy `V3-NEU-noToxic` loại `175` câu gốc `toxic` trên tập test (`6.438/6.613` câu).
-- **`UIT-VSFC` (3 lớp cực tính):** Giữ nguyên bộ 3 lớp chuẩn (`0=negative`, `1=neutral`, `2=positive`) làm miền nguồn mở rộng trong `configs/phase2_vsfc_ext.yaml`.
+- **`UIT-VSFC` (3 lớp cực tính):** Giữ nguyên bộ 3 lớp chuẩn (`0=negative`, `1=neutral`, `2=positive`) làm miền nguồn mở rộng trong [configs/vsfc_source_transfer.yaml](../configs/vsfc_source_transfer.yaml).
 
 ## 3. Thống kê phân phối lớp trên dữ liệu sạch
 

@@ -8,7 +8,7 @@ from typing import Any, Dict, Mapping, Optional, Union
 
 import yaml
 
-from src.phase2.protocol import canonical_digest
+from src.transfer.protocol import canonical_digest
 
 VSFC_EXT_PROTOCOL_VERSION = "phase2-vsfc-ext-v1"
 VSFC_EXT_PROTOCOL_TAG = "p2vsfc1"
@@ -16,7 +16,7 @@ EXPECTED_SEEDS = [0, 1, 2, 3, 4]
 _SAFE_TOKEN_RE = re.compile(r"^[A-Za-z0-9.\-]+$")
 
 
-def load_vsfc_ext_config(path: Union[str, Path] = "configs/phase2_vsfc_ext.yaml") -> Dict[str, Any]:
+def load_vsfc_ext_config(path: Union[str, Path] = "configs/vsfc_source_transfer.yaml") -> Dict[str, Any]:
     """Load and validate the isolated UIT-VSFC extension configuration."""
     cfg_path = Path(path)
     if not cfg_path.is_file():

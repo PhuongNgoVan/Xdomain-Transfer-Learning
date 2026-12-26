@@ -1,6 +1,6 @@
 # Giao thức Lấy mẫu Dữ liệu Đích (`data_sampling_protocol.md`)
 
-Tài liệu mô tả cách tạo và kiểm định các tập huấn luyện đích ở các mức tài nguyên **`10%`, `25%`, `50%` và `100%`**, được cài đặt trong [configs/phase2_subsets.yaml](../configs/phase2_subsets.yaml) và [src/phase2/subsets.py](../src/phase2/subsets.py).
+Tài liệu mô tả cách tạo và kiểm định các tập huấn luyện đích ở các mức tài nguyên **`10%`, `25%`, `50%` và `100%`**, được cài đặt trong [configs/stratified_subsets.yaml](../configs/stratified_subsets.yaml) và [src/transfer/subsets.py](../src/transfer/subsets.py).
 
 ## 1. Nguyên tắc lấy mẫu & chống rò rỉ
 
@@ -15,7 +15,7 @@ Tài liệu mô tả cách tạo và kiểm định các tập huấn luyện đ
 
 ## 2. Kích thước tập con theo từng mức và từng lớp
 
-*(Nguồn kiểm định: [reports/phase2/subset_audit.md](../reports/phase2/subset_audit.md); số lượng từng lớp đồng nhất trên cả 5 seed `0..4`).*
+*(Nguồn kiểm định: [reports/audits/stratified_subsets_audit.md](../reports/audits/stratified_subsets_audit.md); số lượng từng lớp đồng nhất trên cả 5 seed `0..4`).*
 
 ### 2.1 `UIT-VSMEC` (tập `train` miền đích cho chiều B & SD)
 
@@ -37,8 +37,8 @@ Tài liệu mô tả cách tạo và kiểm định các tập huấn luyện đ
 
 ## 3. Tái lập và kiểm tra tính toàn vẹn
 
-Toàn bộ 40 tệp chỉ mục ID (`{vsmec,neuesc}_f{5,10,25,50}_s{0..4}_ids.csv`) và mã băm SHA-256 được khóa tại `data/subsets_phase2/MANIFEST.json`. Có thể kiểm định lại cục bộ bằng:
+Toàn bộ 40 tệp chỉ mục ID (`{vsmec,neuesc}_f{5,10,25,50}_s{0..4}_ids.csv`) và mã băm SHA-256 được khóa tại [data/stratified_subsets/MANIFEST.json](../data/stratified_subsets/MANIFEST.json). Có thể tái tạo và kiểm định 5 cổng `S1–S5` bằng:
 
 ```bash
-.venv/Scripts/python.exe -X utf8 -m scripts.make_phase2_subsets --verify-only
+.venv/Scripts/python.exe -X utf8 -m scripts.generate_stratified_subsets --config configs/stratified_subsets.yaml
 ```

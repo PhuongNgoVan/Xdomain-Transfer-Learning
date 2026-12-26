@@ -13,9 +13,9 @@ from src.common.hashing import hash_text, sha256_file
 from src.common.textnorm import normalize_text
 from src.data.check_overlap import load_raw_dataset_splits
 from src.data.preprocess import preprocess_text
-from src.phase2.audit_task01_02 import check_underscore_leakage
-from src.phase2.protocol import canonical_digest
-from src.phase2.subsets import load_phase2_target_splits
+from src.transfer.data_audit import check_underscore_leakage
+from src.transfer.protocol import canonical_digest
+from src.transfer.subsets import load_phase2_target_splits
 
 VSFC_CLEAN_COLUMNS = ["id", "text", "label", "subset"]
 
@@ -231,11 +231,11 @@ def load_vsfc_stage2_target_data(
     cfg: Mapping[str, Any],
     *,
     clean_dir: Union[str, Path] = "data/clean",
-    subsets_dir: Union[str, Path] = "data/subsets_phase2",
+    subsets_dir: Union[str, Path] = "data/stratified_subsets",
     include_test: bool = True,
     max_examples: Optional[int] = None,
 ) -> Dict[str, Any]:
-    """Load exact frozen 10% target splits (`SC` -> `neuesc`, `SD` -> `vsmec`) via `src.phase2.subsets`."""
+    """Load exact frozen 10% target splits (`SC` -> `neuesc`, `SD` -> `vsmec`) via `src.transfer.subsets`."""
     dcfg = cfg["stage2_directions"][direction]
     target = str(dcfg["target"])
     fraction = int(dcfg["fraction"])
